@@ -25,7 +25,20 @@
 
 int salvar(FILE *fptr){
 	
-	fptr = fopen("save.txt" , "w");
+	if (fopen_s(&fptr, "save.txt", "w") != 0) {
+		return -1;
+	}
+
+	fclose(fptr);
+
+	return 0;
+}
+
+int escrever(FILE* fptr) {
+	if (fopen_s(&fptr, "save.txt", "w") != 0) {
+		return -1;
+	}
+
 	fprintf(fptr, "Some text");
 
 	fclose(fptr);
