@@ -24,7 +24,7 @@
 
 #pragma endregion
 
-int salvar(FILE* fptr);
-int escrever(FILE* fptr);
+int salvar(void);
+int escrever(void);
 
 #endif // !SAVE_H

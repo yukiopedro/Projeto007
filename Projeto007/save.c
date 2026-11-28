@@ -23,8 +23,23 @@
 
 
 
-int salvar(FILE *fptr){
-	
+/*
+*		colinha para fopen_s :
+*
+*		"r"		Read an existing file
+*		"w"		Write; create the file or erase its existing contents
+*		"a"		Append; create the file if it does not exist
+*		"r+"	Read and write an existing file
+*		"w+"	Read and write; create or erase the file
+*		"a+"	Read and append; create the file if needed
+*/
+
+int salvar(void){
+	FILE* fptr = NULL;
+
+	//fopen_s funciona basicamente como o 'fopen' mas ele tem alguns checks pra evitar erros de compilação mais grotescos...
+	//Foi usado pois o fopen normal estava dando uns erros de null argument esquisitos.
+
 	if (fopen_s(&fptr, "save.txt", "w") != 0) {
 		return -1;
 	}
@@ -34,13 +49,13 @@ int salvar(FILE *fptr){
 	return 0;
 }
 
-int escrever(FILE* fptr) {
-	if (fopen_s(&fptr, "save.txt", "w") != 0) {
+int escrever(void) {
+	FILE* fptr = NULL;
+	if (fopen_s(&fptr, "save.txt", "a") != 0) {
 		return -1;
 	}
 
-	fprintf(fptr, "Some text");
-
+	fprintf(fptr, "teste\n", copiar_nome);
 	fclose(fptr);
 
 	return 0;

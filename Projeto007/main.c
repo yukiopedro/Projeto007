@@ -18,6 +18,7 @@
 #include "fases.h"
 #include "ranking.h"
 #include "granada.h"
+#include "save.h"
 
 #pragma endregion
 
@@ -180,7 +181,6 @@ int main()
     unsigned char key[ALLEGRO_KEY_MAX];
     memset(key, 0, sizeof(key));
 
-
     al_start_timer(timer);
     while (rodando)
     {
@@ -329,6 +329,10 @@ int main()
             if (key[ALLEGRO_KEY_ESCAPE] & KEY_SEEN) {
                 pausa.opcao = 0;
                 tela = TELA_PAUSA;
+            }
+
+            if (salvar() != 0 || escrever() != 0) {
+                return 1;
             }
 
             limpar_teclas(key);
