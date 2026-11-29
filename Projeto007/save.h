@@ -25,6 +25,6 @@
 #pragma endregion
 
 int salvar(void);
-int escrever(void);
+int escrever(Partida* partida);
 
 #endif // !SAVE_H

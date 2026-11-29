@@ -49,13 +49,16 @@ int salvar(void){
 	return 0;
 }
 
-int escrever(void) {
+int escrever(Partida* partida) {
+
 	FILE* fptr = NULL;
+
 	if (fopen_s(&fptr, "save.txt", "a") != 0) {
 		return -1;
 	}
 
-	fprintf(fptr, "teste\n", copiar_nome);
+	fprintf(fptr,"%s\n%d", partida->nome, partida->pontuacao);
+
 	fclose(fptr);
 
 	return 0;

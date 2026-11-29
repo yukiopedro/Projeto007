@@ -331,10 +331,11 @@ int main()
                 tela = TELA_PAUSA;
             }
 
-            if (salvar() != 0 || escrever() != 0) {
+            if (salvar() != 0 || escrever(&partida) != 0) {
                 return 1;
             }
 
+            
             limpar_teclas(key);
             limpar_mouse(&mouse);
             redraw = true;
