@@ -26,5 +26,6 @@
 
 int salvar(void);
 int escrever(Partida* partida);
+int ler(Partida* partida);
 
 #endif // !SAVE_H
