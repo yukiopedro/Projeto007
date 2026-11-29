@@ -335,7 +335,6 @@ int main()
                 return 1;
             }
 
-            
             limpar_teclas(key);
             limpar_mouse(&mouse);
             redraw = true;

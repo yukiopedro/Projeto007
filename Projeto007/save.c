@@ -57,9 +57,13 @@ int escrever(Partida* partida) {
 		return -1;
 	}
 
+	calcular_pontuacao(partida);
+
 	fprintf(fptr,"%s\n%d", partida->nome, partida->pontuacao);
 
 	fclose(fptr);
 
 	return 0;
 }
+
+
