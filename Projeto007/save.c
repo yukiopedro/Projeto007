@@ -66,4 +66,19 @@ int escrever(Partida* partida) {
 	return 0;
 }
 
+int ler(Partida* partida) {
+
+	FILE* fptr = NULL;
+
+	if (fopen_s(&fptr, "save.txt", "r") != 0) {
+		return -1;
+	}
+
+	fscanf(fptr, "save.txt", "r");
+
+	fclose(fptr);
+
+	return 0;
+}
+
 
