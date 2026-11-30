@@ -1,11 +1,12 @@
 #ifndef PONTUACAO_H
 #define PONTUACAO_H
 
+#include "cenario.h"
+
 #define PONTOS_INICIAIS 1100
 #define PONTOS_POR_SEGUNDO 2
 #define PONTOS_POR_DOCUMENTO 200
 #define PONTOS_POR_GUARDA 100
-#define TOTAL_DOCUMENTOS_FASE 3
 #define PONTOS_POR_ACERTO 300
 #define TAM_NOME 16
 
