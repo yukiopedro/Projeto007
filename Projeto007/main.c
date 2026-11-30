@@ -19,6 +19,8 @@
 #include "ranking.h"
 #include "granada.h"
 #include "save.h"
+#include "tiro.h"
+#include "tiro.c"
 
 #pragma endregion
 
@@ -94,6 +96,9 @@ int main()
 
     imagem_granada = al_load_bitmap("granada.png");
     check(imagem_granada, "granada.png");
+
+    imagem_tiro = al_load_bitmap("tiro.png");
+    check(imagem_tiro, "tiro.png");
 
     iniciar_cenario(disp_x, disp_y);
 
