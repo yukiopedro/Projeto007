@@ -50,7 +50,7 @@ NPC guardas[MAX_NPC];
 int cenario_count = 0;
 Cenario plataformas[MAX_PLATAFORMAS];
 
-coletaveis[TOTAL_DOCUMENTOS_FASE];
+Cenario coletaveis[TOTAL_DOCUMENTOS_FASE];
 Cenario saida;
 
 
@@ -388,10 +388,11 @@ int main()
         if (redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
-            rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, &spritesheet, &sprite_documento, &sprite_plataforma, total_frames);
+            rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
+                        spritesheet, sprite_documento, sprite_plataforma, total_frames);
             desenhar_granada(&granada);
 
-            renderizar_personagem(&spy, &spritesheet, total_frames);
+            renderizar_personagem(&spy, spritesheet, total_frames);
 
             int segundos = partida.frames / 30;
             al_draw_textf(menu.fonte_botao, branco, disp_x / 2, 10, ALLEGRO_ALIGN_CENTER, "%02d:%02d", segundos / 60, segundos % 60);
