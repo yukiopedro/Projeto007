@@ -71,6 +71,11 @@ void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cena
 			if (ativo) g->desmaiado--;
 		}
 		else {
+			if (ativo) {
+				mover_NPC(g);
+				colisao_lanterna(spy, g);
+			}
+
 			if (g->alerta > 0) {
 				renderizar_estado(&(g->p), spritesheet, ALERTA);
 			}
@@ -78,10 +83,6 @@ void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cena
 				renderizar_personagem(&(g->p), spritesheet, ativo ? frames : 0);
 			}
 			renderizar_lanterna(g, spritesheet);
-			if (ativo) {
-				mover_NPC(g);
-				colisao_lanterna(spy, g);
-			}
 		}
 
 		if (g->alerta > 0) {

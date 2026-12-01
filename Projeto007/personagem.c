@@ -53,7 +53,7 @@ void criar_npc(NPC* endereco, float x, float y, int tipo) {
 
 void alinhar_lanterna(NPC* npc) {
     npc->cone_x = npc->p.x + ((npc->p.sentido) * npc->p.tam_x) - (!(npc->p.sentido) * npc->cone_w);
-    npc->cone_y = npc->p.y - npc->cone_h + npc->p.tam_y;
+    npc->cone_y = npc->p.y - npc->cone_h + npc->p.tam_y - 4;
 }
 
 // Move o NPC
@@ -77,6 +77,18 @@ void mover_NPC(NPC* npc) {
 }
 
 void colisao_lanterna(Personagem* player, NPC* inimigo) {
+    float corta_ponta = 16;
+    float corta_y = 8;
+
+    float x1 = inimigo->cone_x;
+    float x2 = inimigo->cone_x + inimigo->cone_w;
+    if (inimigo->p.sentido) x2 -= corta_ponta;
+    else x1 += corta_ponta;
+
+    float y1 = inimigo->cone_y + corta_y;
+    float y2 = inimigo->cone_y + inimigo->cone_h - corta_y;
+
+
     if (player->x + player->tam_x <= inimigo->cone_x) return; //borda esquerda
     if (player->x >= inimigo->cone_x + inimigo->cone_w) return; //borda direita
     if (player->y + player->tam_y <= inimigo->cone_y) return; // borda superior
