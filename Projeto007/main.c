@@ -21,7 +21,6 @@
 #include "levels.h"
 #include "save.h"
 #include "tiro.h"
-#include "tiro.c"
 
 #pragma endregion
 
@@ -110,9 +109,6 @@ int main()
 
     imagem_tiro = al_load_bitmap("tiro.png");
     check(imagem_tiro, "tiro.png");
-
-    iniciar_cenario(disp_x, disp_y);
-
 
     Menu menu;
     check(iniciar_menu(&menu), "menu");
@@ -349,7 +345,7 @@ int main()
                 }
                 jogar_solicitado = false;
             }
-            atualizar_granada(&granada);
+            atualizar_granada(&granada, plataformas, cenario_count);
 
             if (key[ALLEGRO_KEY_ESCAPE] & KEY_SEEN) {
                 pausa.opcao = 0;

@@ -19,7 +19,7 @@ void atirar(Tiro* tiro, const Personagem* spy) {
 
 }
 
-void atualizar_tiro(Tiro* tiro) {
+void atualizar_tiro(Tiro* tiro, Cenario plataformas[], int total_plataformas) {
 
 	if (!tiro->used)
 		return;
@@ -43,7 +43,8 @@ void atualizar_tiro(Tiro* tiro) {
 	colisao.tam_y = TIRO_ALTURA;
 	colisao.vel_y = tiro->dy;
 
-	colisao_plataforma(&colisao, y_anterior);
+	for (int i = 0; i < total_plataformas && !colisao.grounded; i++)
+		colisao_plataforma(&colisao, y_anterior, plataformas + i);
 
 	if (colisao.grounded) {
 		tiro->y = colisao.y;
@@ -54,7 +55,7 @@ void atualizar_tiro(Tiro* tiro) {
 	}
 }
 
-void desenhar_granada(const Tiro* tiro)
+void desenhar_tiro(const Tiro* tiro)
 {
 		if (!tiro->used || !imagem_tiro)
 			return;
