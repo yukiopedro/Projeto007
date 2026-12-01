@@ -1,0 +1,82 @@
+#include <stdio.h>
+#include "levels.h"
+
+const Level LEVEL_1 = {
+	{ //NPCs
+		{1100, 650}
+	},
+	{ // plataformas
+		{0, ALTURA_TELA-ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
+		{0, -20, LARGURA_TELA, 20},
+		{-20, 0, 20, ALTURA_TELA},
+		{LARGURA_TELA, 0, 20, ALTURA_TELA},
+		{210, 560, 230, 12},
+		{465, 430, 470, 12},
+		{800, 300, 130, 12},
+		{0, 170, LARGURA_TELA, 12}
+	},
+	{ //coletáveis
+		{1190, ALTURA_TELA - ALTURA_CHAO},
+		{680, 430},
+		{45, 170}
+	},
+	{ //saída
+		1000, 170, 30, 50
+	},
+	{ //jogador
+		1100, 50
+	}
+};
+
+bool vet_vazio(float vet[], int tam) {
+	for (int i = 0; i < tam; i++) {
+		if (vet[i]) return false;
+	}
+	return true;
+}
+
+//inicializa os elementos da fase
+void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[], int* total_plat, Cenario coletaveis[], Cenario* saida, Personagem* player) {
+	*total_npc = MAX_NPC;
+	*total_plat = MAX_PLATAFORMAS;
+	for (int i = 0; i < MAX_NPC; i++) {
+		if (vet_vazio(lvl->npcs[i], 2)) {
+			*total_npc = i;
+			break;
+		}
+		criar_npc(npcs + i, lvl->npcs[i][0], lvl->npcs[i][1], GUARDA);
+	}
+	for (int i = 0; i < MAX_PLATAFORMAS; i++) {
+		if (vet_vazio(lvl->plataformas[i], 4)) {
+			*total_plat = i;
+			break;
+		}
+		add_plataforma(plataformas+i, lvl->plataformas[i][0], lvl->plataformas[i][1], lvl->plataformas[i][2], lvl->plataformas[i][3]);
+	}
+	for (int i = 0; i < TOTAL_DOCUMENTOS_FASE; i++) {
+		add_plataforma(coletaveis+i, lvl->coletaveis[i][0], lvl->coletaveis[i][1] - TAM_DOC, TAM_DOC, TAM_DOC);
+	}
+	add_plataforma(saida, lvl->saida[0], lvl->saida[1] - lvl->saida[3], lvl->saida[2], lvl->saida[3]);
+	criar_player(player, lvl->jogador[0], lvl->jogador[1]);
+}
+
+//renderiza os elementos da fase (o movimento do espião não está aqui)
+void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames) {
+	for (int i = 0; i < npc_count; i++) {
+		renderizar_personagem(guardas+i, spritesheet, frames);
+		renderizar_lanterna(guardas+i, spritesheet);
+		mover_NPC(guardas +i);
+		colisao_lanterna(spy, guardas + i);
+		
+	}
+	for (int i = 0; i < cenario_count; i++) {
+		renderizar_plataformas(sprite_plat, plataformas + i);
+		for (int j = 0; j < npc_count; j++) {
+			colisao_plataforma(guardas + j, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas+i);
+		}
+		colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
+	}
+	renderizar_documentos(sprite_doc, coletaveis);
+	desenhar_saida(saida);
+	chegou_saida(*spy, saida);
+}

@@ -18,6 +18,7 @@
 #include "fases.h"
 #include "ranking.h"
 #include "granada.h"
+#include "levels.h"
 #include "save.h"
 
 #pragma endregion
@@ -42,10 +43,20 @@ bool colisao(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
 
 }
 
-void reiniciar_jogo(Personagem* spy, NPC* guarda, Diario* diario, Partida* partida, float disp_x, float disp_y) { // reinicia o jogo
-    iniciar_cenario(disp_x, disp_y);
-    criar_player(spy, 40, 650);
-    criar_npc(guarda, 1100, 650, GUARDA);
+Personagem spy;
+
+int npc_count = 0;
+NPC guardas[MAX_NPC];
+
+int cenario_count = 0;
+Cenario plataformas[MAX_PLATAFORMAS];
+
+Cenario coletaveis[TOTAL_DOCUMENTOS_FASE];
+Cenario saida;
+
+
+void reiniciar_jogo(Diario* diario, Partida* partida, float disp_x, float disp_y) { // reinicia o jogo
+    carregar_level(&LEVEL_1, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
     reiniciar_diario(diario);
     reiniciar_partida(partida);
 }
@@ -68,8 +79,8 @@ int main()
     al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
     al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
 
-    float disp_x = 1280;
-    float disp_y = 720;
+    float disp_x = LARGURA_TELA;
+    float disp_y = ALTURA_TELA;
 
     al_set_new_display_flags(ALLEGRO_FULLSCREEN_WINDOW);
 
@@ -95,7 +106,6 @@ int main()
     imagem_granada = al_load_bitmap("granada.png");
     check(imagem_granada, "granada.png");
 
-    iniciar_cenario(disp_x, disp_y);
 
     Menu menu;
     check(iniciar_menu(&menu), "menu");
@@ -146,7 +156,7 @@ int main()
     check(font, "font");
 
     GRANADA granada = { 0 };
-
+    
     check(al_init_primitives_addon(), "primitives");
 
     al_register_event_source(queue, al_get_keyboard_event_source());
@@ -170,12 +180,6 @@ int main()
     ALLEGRO_BITMAP* sprite_documento = al_load_bitmap(LOCAL_SPRITE_DOCUMENTO);
     ALLEGRO_BITMAP* sprite_plataforma = al_load_bitmap(LOCAL_SPRITE_PLATAFORMA);
     ALLEGRO_BITMAP* sprite_fundo = al_load_bitmap(LOCAL_SPRITE_FUNDO);
-
-    Personagem spy;
-    criar_player(&spy, 40, 650);
-
-    NPC guarda;
-    criar_npc(&guarda, 1100, 650, GUARDA);
 
     ALLEGRO_COLOR branco = al_map_rgb(255, 255, 255);
 
@@ -250,7 +254,7 @@ int main()
                 if (acao == ACAO_VOLTAR_MENU) {
                     ranking.fase_vista = partida.fase;
                     tela = TELA_RANKING;
-                    reiniciar_jogo(&spy, &guarda, &diario, &partida, disp_x, disp_y);
+                    reiniciar_jogo(&diario, &partida, disp_x, disp_y);
                 }
                 limpar_teclas(key);
                 limpar_mouse(&mouse);
@@ -279,7 +283,7 @@ int main()
                 tela = atualizar_telas(tela, &menu, &pausa, &gameover, key, &mouse, disp_x, &done);
 
                 if ((tela_antes == TELA_PAUSA && tela == TELA_MENU) || (tela_antes == TELA_GAMEOVER && tela != TELA_GAMEOVER)) {
-                    reiniciar_jogo(&spy, &guarda, &diario, &partida, disp_x, disp_y);
+                    reiniciar_jogo(&diario, &partida, disp_x, disp_y);
                 }
                 redraw = true;
                 break;
@@ -294,15 +298,14 @@ int main()
             }
 
             if (key[ALLEGRO_KEY_E]) {
-                Cenario jogador = { spy.x, spy.y, spy.tam_x, spy.tam_y };
-                int documento = coletar_cenario(jogador);
+                int documento = coletar_cenario(spy, coletaveis);
 
                 if (documento != -1) {
                     coletar_documento(&diario, documento);
                     partida.documentos++;
                     tocar_som(&som, SOM_COLETA);
                 }
-                if (chegou_saida(jogador) && (key[ALLEGRO_KEY_E] & KEY_SEEN)) {
+                if (chegou_saida(spy, &saida) && (key[ALLEGRO_KEY_E] & KEY_SEEN)) {
                     confirmacao.opcao = 1;
                     tela = TELA_CONFIRMA_SAIDA;
                 }
@@ -389,7 +392,7 @@ int main()
                 else {
                     desenhar_telas(tela, &menu, &pausa, &instrucoes, &creditos, &diario, disp_x);
                 }
-                al_flip_display();
+                al_flip_display();x
                 redraw = false;
             }
             continue;
@@ -399,26 +402,11 @@ int main()
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
             al_draw_bitmap(sprite_fundo, 0, 0, 0);
-            renderizar_plataformas(sprite_plataforma);
-            renderizar_documentos(sprite_documento);
-            desenhar_saida();
+            rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
+                        spritesheet, sprite_plataforma, sprite_documento, total_frames);
             desenhar_granada(&granada);
 
             renderizar_personagem(&spy, spritesheet, total_frames);
-            if (guarda.desmaiado > 0) {
-                renderizar_estado(&(guarda.p), spritesheet, DESMAIADO);
-            }
-            else {
-                if (alerta_guarda > 0)
-                    renderizar_estado(&(guarda.p), spritesheet, ALERTA);
-                else
-                    renderizar_personagem(&(guarda.p), spritesheet, total_frames);
-                renderizar_lanterna(&guarda, spritesheet);
-            }
-
-            if (alerta_guarda > 0) {
-                al_draw_text(menu.fonte_botao, al_map_rgb(255, 0, 0), guarda.p.x + guarda.p.tam_x / 2, guarda.p.y - 40, ALLEGRO_ALIGN_CENTER, "!");
-            }
 
             int segundos = partida.frames / 30;
             al_draw_textf(menu.fonte_botao, branco, disp_x / 2, 10, ALLEGRO_ALIGN_CENTER, "%02d:%02d", segundos / 60, segundos % 60);
@@ -445,11 +433,8 @@ int main()
                 continue;
             }
 
-            float y_anterior = spy.y;
-
             mover_player(&spy);
 
-            colisao_plataforma(&spy, y_anterior);
 
             if (spy.y + spy.tam_y >= disp_y || spy.y <= 0)
                 spy.vel_y *= -1;
@@ -460,26 +445,6 @@ int main()
 
             if (spy.x < 0) {
                 spy.x = 0;
-            }
-
-            colisao_plataforma(&guarda.p, guarda.p.y - guarda.p.vel_y);
-            
-            if (guarda.desmaiado > 0) {
-                guarda.desmaiado--;
-            }
-            else {
-                mover_NPC(&guarda);
-                colisao_lanterna(&spy, &guarda);
-            }
-
-            if (alerta_guarda > 0) {
-                alerta_guarda--;
-            }
-            if (ouvir_barulho(&spy, &guarda, key)) {
-                if (alerta_guarda == 0) {
-                    tocar_som(&som, SOM_ALERTA);
-                }
-                alerta_guarda = 20;
             }
 
             if (!spy.vivo) {
