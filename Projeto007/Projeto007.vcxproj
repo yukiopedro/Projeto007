@@ -143,11 +143,10 @@
     <ClCompile Include="cenario.c" />
     <ClCompile Include="fases.c" />
     <ClCompile Include="granada.c" />
-    <ClCompile Include="levels.h" />
+    <ClCompile Include="levels.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="menu.c" />
     <ClCompile Include="mouse.c" />
-    <ClCompile Include="levels.c" />
     <ClCompile Include="pontuacao.c" />
     <ClCompile Include="ranking.c" />
     <ClCompile Include="relatorio.c" />
@@ -163,6 +162,7 @@
     <ClInclude Include="cenario.h" />
     <ClInclude Include="fases.h" />
     <ClInclude Include="granada.h" />
+    <ClInclude Include="levels.h" />
     <ClInclude Include="menu.h" />
     <ClInclude Include="mouse.h" />
     <ClInclude Include="ranking.h" />

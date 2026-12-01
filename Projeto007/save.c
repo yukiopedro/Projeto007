@@ -74,7 +74,7 @@ int ler(Partida* partida) {
 		return -1;
 	}
 
-	fscanf(fptr, "save.txt", "r");
+	//fscanf(fptr, "save.txt", "r");
 
 	fclose(fptr);
 

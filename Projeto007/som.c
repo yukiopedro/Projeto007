@@ -11,6 +11,8 @@ bool iniciar_som(Som* som) { // liga o áudio e carrega todos os efeitos da list
         "assets/coletar.wav",
         "assets/gameover.wav",
         "assets/gg.wav",
+        "assets/golpe.wav",
+        "assets/alerta.wav",
     };
 
     som->volume = 0.3f;

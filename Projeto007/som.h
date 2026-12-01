@@ -15,7 +15,9 @@
 #define SOM_COLETA 5
 #define SOM_GAMEOVER 6
 #define SOM_CONCLUSAO 7
-#define TOTAL_SONS 8
+#define SOM_GOLPE 8
+#define SOM_ALERTA 9
+#define TOTAL_SONS 10
 
 typedef struct Som {
     ALLEGRO_SAMPLE* efeitos[TOTAL_SONS];

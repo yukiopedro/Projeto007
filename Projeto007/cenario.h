@@ -14,6 +14,7 @@
 #define SPRITE_DOC 32
 #define LOCAL_SPRITE_PLATAFORMA "assets/plataforma.png"
 #define SPRITE_PLAT 16
+#define LOCAL_SPRITE_FUNDO "assets/fundo.png"
 
 typedef struct Cenario {
     float x;

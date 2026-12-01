@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "levels.h"
+#include <allegro5/allegro_primitives.h>
 
 const Level LEVEL_1 = {
 	{ //NPCs
@@ -61,18 +62,41 @@ void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[
 }
 
 //renderiza os elementos da fase (o movimento do espião não está aqui)
-void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames) {
+void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames, bool ativo) {
 	for (int i = 0; i < npc_count; i++) {
-		renderizar_personagem(guardas+i, spritesheet, frames);
-		renderizar_lanterna(guardas+i, spritesheet);
-		mover_NPC(guardas +i);
-		colisao_lanterna(spy, guardas + i);
-		
+		NPC* g = guardas + i;
+
+		if (g->desmaiado > 0) {
+			renderizar_estado(&(g->p), spritesheet, DESMAIADO);
+			if (ativo) g->desmaiado--;
+		}
+		else {
+			if (ativo) {
+				mover_NPC(g);
+				colisao_lanterna(spy, g);
+			}
+
+			if (g->alerta > 0) {
+				renderizar_estado(&(g->p), spritesheet, ALERTA);
+			}
+			else {
+				renderizar_personagem(&(g->p), spritesheet, ativo ? frames : 0);
+			}
+			renderizar_lanterna(g, spritesheet);
+		}
+
+		if (g->alerta > 0) {
+			float cx = g->p.x + g->p.tam_x / 2;
+			al_draw_filled_rectangle(cx - 2, g->p.y - 28, cx + 2, g->p.y - 14, al_map_rgb(255, 0, 0));
+			al_draw_filled_rectangle(cx - 2, g->p.y - 10, cx + 2, g->p.y - 6, al_map_rgb(255, 0, 0));
+			if (ativo) g->alerta--;
+		}
 	}
+
 	for (int i = 0; i < cenario_count; i++) {
 		renderizar_plataformas(sprite_plat, plataformas + i);
 		for (int j = 0; j < npc_count; j++) {
-			colisao_plataforma(guardas + j, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas+i);
+			colisao_plataforma(&(guardas + j)->p, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas + i);
 		}
 		colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
 	}
