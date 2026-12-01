@@ -61,6 +61,7 @@ typedef struct NPC {
     float cone_w;
     float cone_h;
     int desmaiado;
+    int alerta;
 } NPC;
 
 void criar_player(Personagem* player, float x, float y);

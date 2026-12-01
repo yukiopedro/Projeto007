@@ -217,6 +217,7 @@ int main()
                 if (acao == ACAO_JOGAR) {
                     copiar_nome(partida.nome, fases.nome);
                     partida.fase = fases.atual;
+                    carregar_level(&LEVEL_1, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
                     reiniciar_nome(&fases);
                     tela = TELA_JOGO;
                 }
@@ -311,9 +312,14 @@ int main()
                 }
             }
 
-            if ((key[ALLEGRO_KEY_F] & KEY_SEEN) && golpe(&spy, &guarda)) {
-                partida.guardas_fora++;
-                tocar_som(&som, SOM_GOLPE);
+            if (key[ALLEGRO_KEY_F] & KEY_SEEN) {
+                for (int g = 0; g < npc_count; g++) {
+                    if (golpe(&spy, &guardas[g])) {
+                        partida.guardas_fora++;
+                        tocar_som(&som, SOM_GOLPE);
+                        break;
+                    }
+                }
             }
 
             atualizar_aviso(&diario);
@@ -392,7 +398,7 @@ int main()
                 else {
                     desenhar_telas(tela, &menu, &pausa, &instrucoes, &creditos, &diario, disp_x);
                 }
-                al_flip_display();x
+                al_flip_display();
                 redraw = false;
             }
             continue;
@@ -403,10 +409,9 @@ int main()
             al_clear_to_color(al_map_rgb(0, 0, 0));
             al_draw_bitmap(sprite_fundo, 0, 0, 0);
             rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
-                        spritesheet, sprite_plataforma, sprite_documento, total_frames);
+                        spritesheet, sprite_plataforma, sprite_documento, total_frames, tela == TELA_JOGO);
             desenhar_granada(&granada);
-
-            renderizar_personagem(&spy, spritesheet, total_frames);
+            renderizar_personagem(&spy, spritesheet, tela == TELA_JOGO ? total_frames : 0);
 
             int segundos = partida.frames / 30;
             al_draw_textf(menu.fonte_botao, branco, disp_x / 2, 10, ALLEGRO_ALIGN_CENTER, "%02d:%02d", segundos / 60, segundos % 60);
@@ -445,6 +450,15 @@ int main()
 
             if (spy.x < 0) {
                 spy.x = 0;
+            }
+
+            for (int g = 0; g < npc_count; g++) {
+                if (ouvir_barulho(&spy, &guardas[g], key)) {
+                    if (guardas[g].alerta == 0) {
+                        tocar_som(&som, SOM_ALERTA);
+                    }
+                    guardas[g].alerta = 20;
+                }
             }
 
             if (!spy.vivo) {
