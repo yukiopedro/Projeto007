@@ -7,7 +7,7 @@
 
 
 void criar_player(Personagem* player, float x, float y) {
-    Personagem novo_player = {x, y, 22, 22, 0, 0, SPY, false, true, true};
+    Personagem novo_player = {x, y, 36, 36, 0, 0, SPY, false, true, true};
     *player = novo_player;
 }
 // Aceita os inputs
@@ -46,7 +46,7 @@ void mover_player(Personagem* p) {
 }
 
 void criar_npc(NPC* endereco, float x, float y, int tipo) {
-    NPC novo_npc = { {x, y, 20, 20, 0, 0, tipo, false, true, true}, 0, 0, 100, 30};
+    NPC novo_npc = { {x, y, 34, 34, 0, 0, tipo, false, true, true}, 0, 0, 120, 34, 0};
     alinhar_lanterna(&novo_npc);
     *endereco = novo_npc;
 }
@@ -61,7 +61,7 @@ void mover_NPC(NPC* npc) {
     if (!npc->p.grounded && npc->p.vel_y <= VEL_TERMINAL)
         npc->p.vel_y += GRAVIDADE;
     if (npc->p.grounded) {
-        npc->p.vel_x = VEL_PERSONAGENS * (npc->p.sentido ? 1 : -1);
+        npc->p.vel_x = VEL_GUARDA * (npc->p.sentido ? 1 : -1);
     }
 
     npc->p.x += npc->p.vel_x;
@@ -85,22 +85,51 @@ void colisao_lanterna(Personagem* player, NPC* inimigo) {
     
 }
 
-// Função que renderizam personagens
-void renderizar_personagem(Personagem* p, ALLEGRO_BITMAP* spritesheet, int frame) {
-    int estado = PARADO;
-    if (p->vel_y != 0) estado = PULANDO;
-    else if (p->vel_x > 0.1 || p->vel_x < -0.1) {
-        if (frame % 30 < 15) estado = ANDANDO1;
-        else estado = ANDANDO2;
-    }
+void renderizar_estado(Personagem* p, ALLEGRO_BITMAP* spritesheet, int estado) {
     int bandeira = 0;
-    if (!p->sentido) bandeira = ALLEGRO_FLIP_HORIZONTAL;
+    if (!p->sentido) bandeira = ALLEGRO_FLIP_HORIZONTAL; // virado para a esquerda
 
     al_draw_scaled_bitmap(
-        spritesheet, 
+        spritesheet,
         estado * SPRITE_W, p->tipo * SPRITE_H, SPRITE_W, SPRITE_H,
         p->x, p->y, p->tam_x, p->tam_y,
         bandeira);
+}
+
+// Função que renderizam personagens
+void renderizar_personagem(Personagem* p, ALLEGRO_BITMAP* spritesheet, int frame) {
+    int estado = PARADO;
+    float vel = p->vel_x;
+
+    if (vel < 0) {
+        vel = -vel;
+    }
+
+    if (p->tipo == GUARDA) {
+        // o guarda so tem as poses de andar (e desmaiado/alerta, desenhadas a parte)
+        if (frame % 30 < 15) estado = ANDANDO1;
+        else estado = ANDANDO2;
+    }
+    else {
+        if (p->vel_y != 0) {
+            estado = PULANDO;
+        }
+        else if (vel > 0.1) {
+            if (vel > 10) { // correndo (SHIFT)
+                if (frame % 12 < 6) estado = CORRENDO1;
+                else estado = CORRENDO2;
+            }
+            else if (vel <= 6) { // andando devagar (CTRL)
+                estado = DEVAGAR;
+            }
+            else { // andando
+                if (frame % 30 < 15) estado = ANDANDO1;
+                else estado = ANDANDO2;
+            }
+        }
+    }
+
+    renderizar_estado(p, spritesheet, estado);
 }
 void renderizar_lanterna(NPC* n, ALLEGRO_BITMAP* spritesheet) {
     int bandeira = 0;
@@ -113,3 +142,50 @@ void renderizar_lanterna(NPC* n, ALLEGRO_BITMAP* spritesheet) {
         bandeira);
 }
 
+bool ouvir_barulho(Personagem* player, NPC* guarda, unsigned char* key) { // se o jogador corre perto do guarda, ele vira para o barulho. devolve true se ouviu
+    if (guarda->desmaiado > 0) {
+        return false;
+    }
+    
+    bool correndo = key[ALLEGRO_KEY_LSHIFT] && (key[ALLEGRO_KEY_A] || key[ALLEGRO_KEY_D]);
+
+    float dist_x = player->x - guarda->p.x;
+    float dist_y = player->y - guarda->p.y;
+
+    if (dist_x < 0) {
+        dist_x = -dist_x;
+    }
+    if (dist_y < 0) {
+        dist_y = -dist_y;
+    }
+
+    if (correndo && dist_x < ALCANCE_BARULHO && dist_y < 40) { // perto e no mesmo andar
+        guarda->p.sentido = player->x > guarda->p.x;
+        return true;
+    }
+    return false;
+}
+
+bool golpe(Personagem* player, NPC* guarda) { // jogador perto do guarda, por trás: deixa ele desmaiado. devolve true se acertou
+    if (guarda->desmaiado > 0) {
+        return false;
+    }
+
+    float dist_x = player->x - guarda->p.x;
+    float dist_y = player->y - guarda->p.y;
+
+    if (dist_x < 0) {
+        dist_x = -dist_x;
+    }
+    if (dist_y < 0) {
+        dist_y = -dist_y;
+    }
+
+    bool por_tras = (guarda->p.sentido && player->x < guarda->p.x) || (!guarda->p.sentido && player->x > guarda->p.x);
+
+    if (dist_x < ALCANCE_GOLPE && dist_y < 40 && por_tras) {
+        guarda->desmaiado = TEMPO_DESMAIADO;
+        return true;
+    }
+    return false;
+}

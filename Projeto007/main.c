@@ -158,14 +158,18 @@ int main()
     bool redraw = true;
     bool rodando = true;
     int total_frames = 0;
+    int alerta_guarda = 0;
 
     int tela = TELA_MENU;
 
     ALLEGRO_EVENT event;
 
+    al_set_new_bitmap_flags(ALLEGRO_CONVERT_BITMAP);
     ALLEGRO_BITMAP* spritesheet = al_load_bitmap(LOCAL_SPRITESHEET);
+    al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
     ALLEGRO_BITMAP* sprite_documento = al_load_bitmap(LOCAL_SPRITE_DOCUMENTO);
     ALLEGRO_BITMAP* sprite_plataforma = al_load_bitmap(LOCAL_SPRITE_PLATAFORMA);
+    ALLEGRO_BITMAP* sprite_fundo = al_load_bitmap(LOCAL_SPRITE_FUNDO);
 
     Personagem spy;
     criar_player(&spy, 40, 650);
@@ -304,6 +308,11 @@ int main()
                 }
             }
 
+            if ((key[ALLEGRO_KEY_F] & KEY_SEEN) && golpe(&spy, &guarda)) {
+                partida.guardas_fora++;
+                tocar_som(&som, SOM_GOLPE);
+            }
+
             atualizar_aviso(&diario);
 
             if (key[ALLEGRO_KEY_P] & KEY_SEEN) {
@@ -389,14 +398,27 @@ int main()
         if (redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
+            al_draw_bitmap(sprite_fundo, 0, 0, 0);
             renderizar_plataformas(sprite_plataforma);
             renderizar_documentos(sprite_documento);
             desenhar_saida();
             desenhar_granada(&granada);
 
             renderizar_personagem(&spy, spritesheet, total_frames);
-            renderizar_personagem(&(guarda.p), spritesheet, total_frames);
-            renderizar_lanterna(&guarda, spritesheet);
+            if (guarda.desmaiado > 0) {
+                renderizar_estado(&(guarda.p), spritesheet, DESMAIADO);
+            }
+            else {
+                if (alerta_guarda > 0)
+                    renderizar_estado(&(guarda.p), spritesheet, ALERTA);
+                else
+                    renderizar_personagem(&(guarda.p), spritesheet, total_frames);
+                renderizar_lanterna(&guarda, spritesheet);
+            }
+
+            if (alerta_guarda > 0) {
+                al_draw_text(menu.fonte_botao, al_map_rgb(255, 0, 0), guarda.p.x + guarda.p.tam_x / 2, guarda.p.y - 40, ALLEGRO_ALIGN_CENTER, "!");
+            }
 
             int segundos = partida.frames / 30;
             al_draw_textf(menu.fonte_botao, branco, disp_x / 2, 10, ALLEGRO_ALIGN_CENTER, "%02d:%02d", segundos / 60, segundos % 60);
@@ -441,8 +463,24 @@ int main()
             }
 
             colisao_plataforma(&guarda.p, guarda.p.y - guarda.p.vel_y);
-            mover_NPC(&guarda);
-            colisao_lanterna(&spy, &guarda);
+            
+            if (guarda.desmaiado > 0) {
+                guarda.desmaiado--;
+            }
+            else {
+                mover_NPC(&guarda);
+                colisao_lanterna(&spy, &guarda);
+            }
+
+            if (alerta_guarda > 0) {
+                alerta_guarda--;
+            }
+            if (ouvir_barulho(&spy, &guarda, key)) {
+                if (alerta_guarda == 0) {
+                    tocar_som(&som, SOM_ALERTA);
+                }
+                alerta_guarda = 20;
+            }
 
             if (!spy.vivo) {
                 calcular_pontuacao(&partida);
