@@ -21,7 +21,10 @@ const Level LEVEL_1 = {
 		{45, 170}
 	},
 	{ //saída
-		44, 64, 1150, 170
+		1000, 170, 30, 50
+	},
+	{ //jogador
+		1100, 50
 	}
 };
 
@@ -34,6 +37,8 @@ bool vet_vazio(float vet[], int tam) {
 
 //inicializa os elementos da fase
 void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[], int* total_plat, Cenario coletaveis[], Cenario* saida, Personagem* player) {
+	*total_npc = MAX_NPC;
+	*total_plat = MAX_PLATAFORMAS;
 	for (int i = 0; i < MAX_NPC; i++) {
 		if (vet_vazio(lvl->npcs[i], 2)) {
 			*total_npc = i;
@@ -51,7 +56,7 @@ void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[
 	for (int i = 0; i < TOTAL_DOCUMENTOS_FASE; i++) {
 		add_plataforma(coletaveis+i, lvl->coletaveis[i][0], lvl->coletaveis[i][1] - TAM_DOC, TAM_DOC, TAM_DOC);
 	}
-	add_plataforma(saida, lvl->saida[0], lvl->saida[1], lvl->saida[2], lvl->saida[3]);
+	add_plataforma(saida, lvl->saida[0], lvl->saida[1] - lvl->saida[3], lvl->saida[2], lvl->saida[3]);
 	criar_player(player, lvl->jogador[0], lvl->jogador[1]);
 }
 
@@ -67,7 +72,7 @@ void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cena
 	for (int i = 0; i < cenario_count; i++) {
 		renderizar_plataformas(sprite_plat, plataformas + i);
 		for (int j = 0; j < npc_count; j++) {
-			colisao_plataforma(guardas + j, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas+j);
+			colisao_plataforma(guardas + j, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas+i);
 		}
 		colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
 	}

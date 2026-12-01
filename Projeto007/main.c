@@ -155,7 +155,7 @@ int main()
     check(font, "font");
 
     GRANADA granada = { 0 };
-
+    
     check(al_init_primitives_addon(), "primitives");
 
     al_register_event_source(queue, al_get_keyboard_event_source());
@@ -389,7 +389,7 @@ int main()
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
             rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
-                        spritesheet, sprite_documento, sprite_plataforma, total_frames);
+                        spritesheet, sprite_plataforma, sprite_documento, total_frames);
             desenhar_granada(&granada);
 
             renderizar_personagem(&spy, spritesheet, total_frames);

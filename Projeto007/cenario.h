@@ -24,7 +24,7 @@ typedef struct Cenario {
 
 void add_plataforma(Cenario *plataforma, float x, float y, float w, float h);
 bool se_tocam(Personagem a, Cenario b);
-bool colisao_cenario(Personagem r);
+bool colisao_cenario(Personagem r, Cenario p);
 int coletar_cenario(Personagem jogador, Cenario coletaveis[]);
 void renderizar_plataformas(ALLEGRO_BITMAP* sprite, Cenario* plataforma);
 void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* plataforma);

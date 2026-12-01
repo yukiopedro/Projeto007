@@ -7,16 +7,13 @@
 #include "personagem.h"
 #include "pontuacao.h"
 
-Cenario plataformas[MAX_PLATAFORMAS];
-int n_plataformas = 0;
-
 bool coletados[TOTAL_DOCUMENTOS_FASE];
 
 void add_plataforma(Cenario *plataforma, float x, float y, float w, float h) {
-    plataformas[n_plataformas].x = x;
-    plataformas[n_plataformas].y = y;
-    plataformas[n_plataformas].w = w;
-    plataformas[n_plataformas].h = h;
+    plataforma->x = x;
+    plataforma->y = y;
+    plataforma->w = w;
+    plataforma->h = h;
 }
 
 bool se_tocam(Personagem a, Cenario b) {
@@ -32,10 +29,9 @@ bool se_tocam(Personagem a, Cenario b) {
     return false;
 }
 
-bool colisao_cenario(Personagem r) { // retorna true se o personagem bate em alguma plataforma (chão, teto e paredes)
-    for (int i = 0; i < n_plataformas; i++)
-        if (se_tocam(r, plataformas[i]))
-            return true;
+bool colisao_cenario(Personagem r, Cenario p) { // retorna true se o personagem bate em alguma plataforma (chão, teto e paredes)
+    if (se_tocam(r, p))
+        return true;
     return false;
 }
 
@@ -67,7 +63,7 @@ void renderizar_plataformas(ALLEGRO_BITMAP* sprite, Cenario* plataforma) { // de
                 if (py + alt > plataforma->h) { 
                     alt = plataforma->h - py;
                 }
-                al_draw_bitmap_region(sprite, 0, 0, larg, alt, plataformas->x + px, plataforma->y + py, 0);
+                al_draw_bitmap_region(sprite, 0, 0, larg, alt, plataforma->x + px, plataforma->y + py, 0);
             }
         }
 }
@@ -81,8 +77,6 @@ void renderizar_documentos(ALLEGRO_BITMAP* sprite, Cenario coletaveis[]) { // de
 }
 
 void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* plataforma) {
-    jogador->grounded = false;
-
     if (jogador->vel_y < 0)
         return;
 
@@ -99,7 +93,7 @@ void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* platafor
         jogador->vel_y = 0;
         jogador->grounded = true;
         return;
-        }
+    }
     
 }
 
