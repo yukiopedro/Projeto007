@@ -18,7 +18,7 @@ typedef struct Tiro {
 extern bool tiro_solicitado;
 extern ALLEGRO_BITMAP* imagem_tiro;
 
-void atirar(Tiro* tiro, const Personagem* spy);
+bool atirar(Tiro* tiro, const Personagem* spy);
 void atualizar_tiro(Tiro* tiro, Cenario plataformas[], int total_plataformas);
 void desenhar_tiro(const Tiro* tiro);
 

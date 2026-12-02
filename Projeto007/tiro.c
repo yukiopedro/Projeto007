@@ -3,19 +3,20 @@
 bool tiro_solicitado = false;
 ALLEGRO_BITMAP* imagem_tiro = NULL;
 
-void atirar(Tiro* tiro, const Personagem* spy) {
+bool atirar(Tiro* tiro, const Personagem* spy) {
 
 	if (tiro->used)
-		return;
+		return false;
 
 
-	tiro->x = spy->x + (spy->tam_x - TIRO_LARGURA) / 2.0f;
-	tiro->y = spy->y + spy->tam_y /2.0f;
+	tiro->x = spy->sentido ? spy->x + spy->tam_x : spy->x - TIRO_LARGURA;
+	tiro->y = spy->y + (spy->tam_y - TIRO_ALTURA) / 2.0f;
 	tiro->dx = spy->sentido ? 10.0f : -10.0f;
-	tiro->dy = -18.0f;
+	tiro->dy = 0;
 	tiro->frame = 0;
 	tiro->used = true;
 	tiro->colide = false;
+	return true;
 
 }
 
@@ -25,33 +26,36 @@ void atualizar_tiro(Tiro* tiro, Cenario plataformas[], int total_plataformas) {
 		return;
 
 	if (tiro->colide) {
-		if (--tiro->frame)
+		if (--tiro->frame <= 0) {
 			tiro->used = false;
+			tiro->colide = false;
+		}
 
 		return;
 	}
 
-	float y_anterior = tiro->y;
-
 	tiro->x += tiro->dx;
 	tiro->y += tiro->dy;
+	if (tiro->x + TIRO_LARGURA < 0 || tiro->x > LARGURA_TELA ||
+		tiro->y + TIRO_ALTURA < 0 || tiro->y > ALTURA_TELA) {
+		tiro->used = false;
+		return;
+	}
 
 	Personagem colisao = { 0 };
 	colisao.x = tiro->x;
 	colisao.y = tiro->y;
 	colisao.tam_x = TIRO_LARGURA;
 	colisao.tam_y = TIRO_ALTURA;
-	colisao.vel_y = tiro->dy;
+	for (int i = 0; i < total_plataformas; i++) {
+		if (!se_tocam(colisao, plataformas[i]))
+			continue;
 
-	for (int i = 0; i < total_plataformas && !colisao.grounded; i++)
-		colisao_plataforma(&colisao, y_anterior, plataformas + i);
-
-	if (colisao.grounded) {
-		tiro->y = colisao.y;
 		tiro->dy = 0;
 		tiro->dx = 0;
 		tiro->colide = true;
-		tiro->frame = false;
+		tiro->frame = 30;
+		break;
 	}
 }
 

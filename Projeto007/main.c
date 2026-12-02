@@ -45,6 +45,7 @@ bool colisao(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
 }
 
 Personagem spy;
+Tiro tiro;
 
 int npc_count = 0;
 NPC guardas[MAX_NPC];
@@ -107,8 +108,8 @@ int main()
     imagem_granada = al_load_bitmap("granada.png");
     check(imagem_granada, "granada.png");
 
-    imagem_tiro = al_load_bitmap("tiro.png");
-    check(imagem_tiro, "tiro.png");
+    imagem_tiro = al_load_bitmap("tiro.jpg");
+    check(imagem_tiro, "tiro.jpg");
 
     Menu menu;
     check(iniciar_menu(&menu), "menu");
@@ -347,6 +348,14 @@ int main()
             }
             atualizar_granada(&granada, plataformas, cenario_count);
 
+            if (tiro_solicitado) {
+                if (atirar(&tiro, &spy)) {
+                    tocar_som(&som, SOM_GRANADA);
+                }
+                tiro_solicitado = false;
+            }
+            atualizar_tiro(&tiro, plataformas, cenario_count);
+
             if (key[ALLEGRO_KEY_ESCAPE] & KEY_SEEN) {
                 pausa.opcao = 0;
                 tela = TELA_PAUSA;
@@ -365,6 +374,10 @@ int main()
             if (event.keyboard.keycode == ALLEGRO_KEY_Q && tela == TELA_JOGO &&
                 !(key[ALLEGRO_KEY_Q] & KEY_DOWN)) {
                 jogar_solicitado = true;
+            }
+            if (event.keyboard.keycode == ALLEGRO_KEY_R && tela == TELA_JOGO &&
+                !(key[ALLEGRO_KEY_R] & KEY_DOWN)) {
+                tiro_solicitado = true;
             }
             key[event.keyboard.keycode] = KEY_SEEN | KEY_DOWN;
             break;
@@ -414,6 +427,7 @@ int main()
             rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
                         spritesheet, sprite_plataforma, sprite_documento, total_frames, tela == TELA_JOGO);
             desenhar_granada(&granada);
+            desenhar_tiro(&tiro);
             renderizar_personagem(&spy, spritesheet, tela == TELA_JOGO ? total_frames : 0);
 
             int segundos = partida.frames / 30;
