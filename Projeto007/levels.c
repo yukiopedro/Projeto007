@@ -4,7 +4,9 @@
 
 const Level LEVEL_1 = {
 	{ //NPCs
-		{1100, 650}
+		{1100, 650},
+		{465, 370},
+		{500, 10}
 	},
 	{ // plataformas
 		{0, ALTURA_TELA-ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
@@ -18,11 +20,81 @@ const Level LEVEL_1 = {
 	},
 	{ //coletáveis
 		{1190, ALTURA_TELA - ALTURA_CHAO},
-		{680, 430},
-		{45, 170}
+		{410, 220},
+		{1010, 350}
+
 	},
 	{ //saída
 		1000, 170, 30, 50
+	},
+	{ //jogador
+		1100, 50
+	}
+};
+
+const Level LEVEL_2 = {
+	{ //NPCs
+		{100, 100},
+		{410, 220},
+		{910, 220},
+		{310, 350},
+		{1010, 350},
+		{145, 480},
+		{1175, 480}
+	},
+	{ // plataformas
+		{0, ALTURA_TELA - ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
+		{0, -20, LARGURA_TELA, 20},
+		{-20, 0, 20, ALTURA_TELA},
+		{LARGURA_TELA, 0, 20, ALTURA_TELA},
+		{410, 300, 200, 12},
+		{310, 430, 300, 12},
+		{145, 560, 565, 12},
+		{710, 300, 200, 12},
+		{710, 430, 300, 12},
+		{710, 560, 465, 12},
+		{LARGURA_TELA*3/4, 170, LARGURA_TELA/4, 12}
+	},
+	{ //coletáveis
+		{310, 430},
+		{710, 560},
+		{710, 300}
+	},
+	{ //saída
+		1100, 170, 30, 50
+	},
+	{ //jogador
+		1100, 650
+	}
+};
+
+const Level LEVEL_3 = {
+	{ //NPCs
+		{210, 510},
+		{550, 380},
+		{450, 350},
+		{800, 350}
+	},
+	{ // plataformas
+		{0, ALTURA_TELA - ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
+		{0, -20, LARGURA_TELA, 20},
+		{-20, 0, 20, ALTURA_TELA},
+		{LARGURA_TELA, 0, 20, ALTURA_TELA},
+		{210, 560, 50, 12},
+		{365, 430, 50, 12},
+		{450, 300, 50, 12},
+		{300, 200, 50, 12},
+		{550, 430, 50, 12},
+		{800, 300, 50, 12},
+		{0, 70, LARGURA_TELA, 12}
+	},
+	{ //coletáveis
+		{300,200},
+		{550, 430},
+		{800, 300}
+	},
+	{ //saída
+		1000, 70, 30, 50
 	},
 	{ //jogador
 		1100, 50
@@ -42,14 +114,14 @@ void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[
 	*total_plat = MAX_PLATAFORMAS;
 	for (int i = 0; i < MAX_NPC; i++) {
 		if (vet_vazio(lvl->npcs[i], 2)) {
-			*total_npc = i;
+			*total_npc = i+1;
 			break;
 		}
 		criar_npc(npcs + i, lvl->npcs[i][0], lvl->npcs[i][1], GUARDA);
 	}
 	for (int i = 0; i < MAX_PLATAFORMAS; i++) {
 		if (vet_vazio(lvl->plataformas[i], 4)) {
-			*total_plat = i;
+			*total_plat = i+1;
 			break;
 		}
 		add_plataforma(plataformas+i, lvl->plataformas[i][0], lvl->plataformas[i][1], lvl->plataformas[i][2], lvl->plataformas[i][3]);
@@ -62,7 +134,7 @@ void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[
 }
 
 //renderiza os elementos da fase (o movimento do espião não está aqui)
-void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames, bool ativo) {
+void rodar_level(Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames, bool ativo) {
 	for (int i = 0; i < npc_count; i++) {
 		NPC* g = guardas + i;
 
@@ -96,9 +168,11 @@ void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cena
 	for (int i = 0; i < cenario_count; i++) {
 		renderizar_plataformas(sprite_plat, plataformas + i);
 		for (int j = 0; j < npc_count; j++) {
-			colisao_plataforma(&(guardas + j)->p, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas + i);
+			if (!(guardas+j)->p.grounded)
+				colisao_plataforma(&(guardas + j)->p, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas + i);
 		}
-		colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
+		if (!spy->grounded)
+			colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
 	}
 	renderizar_documentos(sprite_doc, coletaveis);
 	desenhar_saida(saida);

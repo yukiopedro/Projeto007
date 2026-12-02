@@ -21,6 +21,6 @@ extern const Level LEVEL_3;
 
 bool vet_vazio(float vet[], int tam);
 void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[], int* total_plat, Cenario coletaveis[], Cenario* saida, Personagem* player);
-void rodar_level(Level* lvl, Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames, bool ativo);
+void rodar_level(Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames, bool ativo);
 
 #endif // !LEVELS_H

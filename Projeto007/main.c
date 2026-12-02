@@ -42,6 +42,8 @@ bool colisao(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
     return true;
 
 }
+Level* lvl_atual = &LEVEL_3;
+
 
 Personagem spy;
 
@@ -56,7 +58,7 @@ Cenario saida;
 
 
 void reiniciar_jogo(Diario* diario, Partida* partida, float disp_x, float disp_y) { // reinicia o jogo
-    carregar_level(&LEVEL_1, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
+    carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
     reiniciar_diario(diario);
     reiniciar_partida(partida);
 }
@@ -217,7 +219,7 @@ int main()
                 if (acao == ACAO_JOGAR) {
                     copiar_nome(partida.nome, fases.nome);
                     partida.fase = fases.atual;
-                    carregar_level(&LEVEL_1, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
+                    carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
                     reiniciar_nome(&fases);
                     tela = TELA_JOGO;
                 }
@@ -408,7 +410,7 @@ int main()
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
             al_draw_bitmap(sprite_fundo, 0, 0, 0);
-            rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
+            rodar_level(&spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
                         spritesheet, sprite_plataforma, sprite_documento, total_frames, tela == TELA_JOGO);
             desenhar_granada(&granada);
             renderizar_personagem(&spy, spritesheet, tela == TELA_JOGO ? total_frames : 0);

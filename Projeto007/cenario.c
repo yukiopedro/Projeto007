@@ -79,7 +79,7 @@ void renderizar_documentos(ALLEGRO_BITMAP* sprite, Cenario coletaveis[]) { // de
 void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* plataforma) {
     if (jogador->vel_y < 0)
         return;
-
+    
     bool sobrepoe_plataforma =
         jogador->x < plataforma->x + plataforma->w &&
         jogador->x + jogador->tam_x > plataforma->x;
@@ -92,9 +92,8 @@ void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* platafor
         jogador->y = plataforma->y - jogador->tam_y;
         jogador->vel_y = 0;
         jogador->grounded = true;
-        return;
     }
-    
+
 }
 
 bool chegou_saida(Personagem jogador, Cenario* saida) { // retorna true se o jogador está encostado na porta de saída
