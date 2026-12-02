@@ -154,6 +154,7 @@
     <ClCompile Include="som.c" />
     <ClCompile Include="telas.c" />
     <ClCompile Include="personagem.c" />
+    <ClCompile Include="tiro.c" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -172,6 +173,7 @@
     <ClInclude Include="save.h" />
     <ClInclude Include="som.h" />
     <ClInclude Include="telas.h" />
+    <ClInclude Include="tiro.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
