@@ -30,8 +30,8 @@ void iniciar_fases(Fases* fases, Menu* menu, const char* contexto_fase1) { // mo
     fases->nomes[2] = "3 - DIFICIL";
 
     fases->existe[0] = true;
-    fases->existe[1] = false;
-    fases->existe[2] = false;
+    fases->existe[1] = true;
+    fases->existe[2] = true;
 
     fases->contexto[0] = contexto_fase1;
     fases->contexto[1] = "EM DESENVOLVIMENTO";

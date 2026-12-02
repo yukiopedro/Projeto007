@@ -42,7 +42,7 @@ bool colisao(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
     return true;
 
 }
-Level* lvl_atual = &LEVEL_3;
+Level* lvl_atual = &LEVEL_1;
 
 
 Personagem spy;
@@ -219,6 +219,7 @@ int main()
                 if (acao == ACAO_JOGAR) {
                     copiar_nome(partida.nome, fases.nome);
                     partida.fase = fases.atual;
+                    lvl_atual = LEVELS[fases.atual];
                     carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
                     reiniciar_nome(&fases);
                     tela = TELA_JOGO;

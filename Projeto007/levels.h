@@ -18,6 +18,7 @@ typedef struct Level {
 extern const Level LEVEL_1;
 extern const Level LEVEL_2;
 extern const Level LEVEL_3;
+extern const Level* LEVELS[3];
 
 bool vet_vazio(float vet[], int tam);
 void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[], int* total_plat, Cenario coletaveis[], Cenario* saida, Personagem* player);

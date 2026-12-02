@@ -28,7 +28,7 @@ const Level LEVEL_1 = {
 		1000, 170, 30, 50
 	},
 	{ //jogador
-		1100, 50
+		50, 650
 	}
 };
 
@@ -100,6 +100,8 @@ const Level LEVEL_3 = {
 		1100, 50
 	}
 };
+
+const Level* LEVELS[] = { &LEVEL_1, &LEVEL_2, &LEVEL_3 };
 
 bool vet_vazio(float vet[], int tam) {
 	for (int i = 0; i < tam; i++) {
