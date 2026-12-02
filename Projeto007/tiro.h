@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <allegro5/allegro5.h>
 #include "cenario.h"
+#include "personagem.h"
 
 typedef struct Tiro {
     float x, y, dx, dy;
@@ -21,5 +22,6 @@ extern ALLEGRO_BITMAP* imagem_tiro;
 bool atirar(Tiro* tiro, const Personagem* spy);
 void atualizar_tiro(Tiro* tiro, Cenario plataformas[], int total_plataformas);
 void desenhar_tiro(const Tiro* tiro);
-
+bool incapacitar (Tiro* tiro, NPC* guarda);
+ 
 #endif // !TIRO_H

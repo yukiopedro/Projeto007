@@ -81,3 +81,20 @@ void desenhar_tiro(const Tiro* tiro)
 		);
 	}
 
+bool incapacitar(Tiro* tiro, NPC* guarda) {
+	if (!tiro->used || tiro->colide || guarda->desmaiado > 0) {
+		return false;
+	}
+
+	bool sobrepoe = tiro->x < guarda->p.x + guarda->p.tam_x &&
+		tiro->x + TIRO_LARGURA > guarda->p.x &&
+		tiro->y < guarda->p.y + guarda->p.tam_y &&
+		tiro->y + TIRO_ALTURA > guarda->p.y;
+	if (!sobrepoe)
+		return false;
+
+	guarda->desmaiado = TEMPO_DESMAIADO;
+	tiro->used = false;
+	return true;
+}
+

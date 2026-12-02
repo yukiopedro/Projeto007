@@ -326,6 +326,16 @@ int main()
                 }
             }
 
+            if (key[ALLEGRO_KEY_R] & KEY_SEEN) {
+                for (int g = 0; g < npc_count; g++) {
+                    if (incapacitar(&tiro, &guardas[g])) {
+                        partida.guardas_fora++;
+                        tocar_som(&som, SOM_GOLPE);
+                        break;
+                    }
+                }
+            }
+
             atualizar_aviso(&diario);
 
             if (key[ALLEGRO_KEY_P] & KEY_SEEN) {
@@ -355,6 +365,13 @@ int main()
                 tiro_solicitado = false;
             }
             atualizar_tiro(&tiro, plataformas, cenario_count);
+            for (int g = 0; g < npc_count; g++) {
+                if (incapacitar(&tiro, &guardas[g])) {
+                    partida.guardas_fora++;
+                    tocar_som(&som, SOM_GOLPE);
+                    break;
+                }
+            }
 
             if (key[ALLEGRO_KEY_ESCAPE] & KEY_SEEN) {
                 pausa.opcao = 0;
