@@ -25,6 +25,8 @@ void iniciar_instrucoes(TelaTexto* tela) { // preenche a tela de controles
     add_linha(tela, "W / ESPAÇO", "PULAR");
     add_linha(tela, "SHIFT", "CORRER");
     add_linha(tela, "CTRL", "ANDAR DEVAGAR");
+    add_linha(tela, "F", "GOLPE PELAS COSTAS");
+    add_linha(tela, "R", "ATIRAR");
     add_linha(tela, "E", "INTERAGIR");
     add_linha(tela, "Q", "JOGAR GRANADA");
     add_linha(tela, "P", "ABRIR DIÁRIO");
@@ -47,7 +49,7 @@ void desenhar_tela_texto(TelaTexto* tela, ALLEGRO_FONT* fonte_titulo, ALLEGRO_FO
     al_draw_text(fonte_titulo, vermelho, disp_x / 2, 70, ALLEGRO_ALIGN_CENTER, tela->titulo);
 
     for (int i = 0; i < tela->total; i++) {
-        float y = 200 + i * 45;
+        float y = 200 + i * 38;
 
         if (tela->direita[i] == NULL) {
             al_draw_text(fonte_texto, branco, disp_x / 2, y, ALLEGRO_ALIGN_CENTER, tela->esquerda[i]);
@@ -75,17 +77,32 @@ bool iniciar_diario(Diario* diario, ALLEGRO_FONT* fonte_titulo) { // escreve os 
     diario->fonte_titulo = fonte_titulo;
     diario->fonte = al_load_ttf_font("assets/PressStart2P-Regular.ttf", 16, 0);
     diario->fonte_aviso = al_load_ttf_font("assets/PressStart2P-Regular.ttf", AVISO_FONTE, 0);
+    diario->fase = 0;
 
-    diario->contexto = "Estamos em 1957, em plena Guerra Fria. A União Soviética lançou o Sputnik, o primeiro satélite artificial da história, e os americanos olham para o céu com medo de estar ficando para trás na Corrida Espacial. Infiltrado na CIA, preciso encontrar os documentos que mostram o medo e os planos de Washington. Se me descobrirem, a missão e a minha vida acabam aqui.";
+    diario->contexto[0] = "Estamos em 1957, em plena Guerra Fria. A União Soviética lançou o Sputnik, o primeiro satélite artificial da história, e os americanos olham para o céu com medo de estar ficando para trás na Corrida Espacial. Infiltrado na CIA, preciso encontrar os documentos que mostram o medo e os planos de Washington. Se me descobrirem, a missão e a minha vida acabam aqui.";
 
-    diario->titulo[0] = "OUT 1957 - O FOGUETE R-7";
-    diario->texto[0] = "O Sputnik foi lançado por um foguete R-7, que também pode levar uma bomba nuclear até os EUA. O satélite é um aviso ao mundo.";
+    diario->titulo[0][0] = "OUT 1957 - O FOGUETE R-7";
+    diario->texto[0][0] = "O Sputnik foi lançado por um foguete R-7, que também pode levar uma bomba nuclear até os EUA. O satélite é um aviso ao mundo.";
+    diario->titulo[0][1] = "04/10/1957 - SPUTNIK 1";
+    diario->texto[0][1] = "A URSS lançou o primeiro satélite artificial da história. O bipe do Sputnik pode ser ouvido por rádio no mundo todo. Os americanos estão em choque.";
+    diario->titulo[0][2] = "06/12/1957 - FALHA DO VANGUARD";
+    diario->texto[0][2] = "O foguete americano Vanguard explodiu logo após decolar, diante das câmeras. Os jornais falam em fracasso. Os EUA correm para tentar de novo.";
 
-    diario->titulo[1] = "04/10/1957 - SPUTNIK 1";
-    diario->texto[1] = "A URSS lançou o primeiro satélite artificial da história. O bipe do Sputnik pode ser ouvido por rádio no mundo todo. Os americanos estão em choque.";
+    diario->contexto[1] = "CONTEXTO DA FASE 2 AQUI";
+    diario->titulo[1][0] = "DATA - TITULO DO DOCUMENTO 1 AQUI";
+    diario->texto[1][0] = "TEXTO DO DOCUMENTO 1 AQUI";
+    diario->titulo[1][1] = "DATA - TITULO DO DOCUMENTO 2 AQUI";
+    diario->texto[1][1] = "TEXTO DO DOCUMENTO 2 AQUI";
+    diario->titulo[1][2] = "DATA - TITULO DO DOCUMENTO 3 AQUI";
+    diario->texto[1][2] = "TEXTO DO DOCUMENTO 3 AQUI";
 
-    diario->titulo[2] = "06/12/1957 - FALHA DO VANGUARD";
-    diario->texto[2] = "O foguete americano Vanguard explodiu logo após decolar, diante das câmeras. Os jornais falam em fracasso. Os EUA correm para tentar de novo.";
+    diario->contexto[2] = "CONTEXTO DA FASE 3 AQUI";
+    diario->titulo[2][0] = "DATA - TITULO DO DOCUMENTO 1 AQUI";
+    diario->texto[2][0] = "TEXTO DO DOCUMENTO 1 AQUI";
+    diario->titulo[2][1] = "DATA - TITULO DO DOCUMENTO 2 AQUI";
+    diario->texto[2][1] = "TEXTO DO DOCUMENTO 2 AQUI";
+    diario->titulo[2][2] = "DATA - TITULO DO DOCUMENTO 3 AQUI";
+    diario->texto[2][2] = "TEXTO DO DOCUMENTO 3 AQUI";
 
     reiniciar_diario(diario);
     return true;
@@ -170,7 +187,7 @@ void desenhar_diario(Diario* diario, float disp_x) { // desenha o contexto e os 
     al_draw_text(diario->fonte_titulo, vermelho, disp_x / 2, 40, ALLEGRO_ALIGN_CENTER, "DIÁRIO");
 
     al_draw_text(diario->fonte, vermelho, 140, 150, 0, "CONTEXTO");
-    al_draw_multiline_text(diario->fonte, branco, 140, 180, 1000, 0, 0, diario->contexto);
+    al_draw_multiline_text(diario->fonte, branco, 140, 180, 1000, 0, 0, diario->contexto[diario->fase]);
 
     al_draw_textf(diario->fonte, cinza, 140, 330, 0, "DOCUMENTOS %d/%d", total, TOTAL_DOCUMENTOS);
 
@@ -178,8 +195,8 @@ void desenhar_diario(Diario* diario, float disp_x) { // desenha o contexto e os 
         float y = 370 + i * 90;
 
         if (diario->coletado[i]) {
-            al_draw_text(diario->fonte, vermelho, 140, y, 0, diario->titulo[i]);
-            al_draw_multiline_text(diario->fonte, branco, 140, y + 26, 1000, 0, 0, diario->texto[i]);
+            al_draw_text(diario->fonte, vermelho, 140, y, 0, diario->titulo[diario->fase][i]);
+            al_draw_multiline_text(diario->fonte, branco, 140, y + 26, 1000, 0, 0, diario->texto[diario->fase][i]);
         }
         else {
             al_draw_text(diario->fonte, cinza, 140, y, 0, "??? DOCUMENTO NÃO ENCONTRADO");

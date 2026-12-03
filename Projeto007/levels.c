@@ -127,6 +127,12 @@ void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[
 		}
 		add_plataforma(plataformas+i, lvl->plataformas[i][0], lvl->plataformas[i][1], lvl->plataformas[i][2], lvl->plataformas[i][3]);
 	}
+
+	reiniciar_coletaveis();
+	for (int i = 0; i < TOTAL_DOCUMENTOS_FASE; i++) {
+		add_plataforma(coletaveis + i, lvl->coletaveis[i][0], lvl->coletaveis[i][1] - TAM_DOC, TAM_DOC, TAM_DOC);
+	}
+
 	for (int i = 0; i < TOTAL_DOCUMENTOS_FASE; i++) {
 		add_plataforma(coletaveis+i, lvl->coletaveis[i][0], lvl->coletaveis[i][1] - TAM_DOC, TAM_DOC, TAM_DOC);
 	}

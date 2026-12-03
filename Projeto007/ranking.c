@@ -85,7 +85,16 @@ bool ordenar_ranking(Ranking* ranking, int fase, const char* nome, int pontos) {
     return true;
 }
 
-int atualizar_ranking(Ranking* ranking, unsigned char* key) { // ESC ou ENTER voltam ao menu
+int atualizar_ranking(Ranking* ranking, unsigned char* key) { // setas trocam de fase, ESC ou ENTER voltam ao menu
+    if ((key[ALLEGRO_KEY_LEFT] & MENU_KEY_SEEN) && ranking->fase_vista > 0) {
+        ranking->fase_vista--;
+        tocar_som(ranking->som, SOM_MOVER);
+    }
+    if ((key[ALLEGRO_KEY_RIGHT] & MENU_KEY_SEEN) && ranking->fase_vista < TOTAL_FASES - 1) {
+        ranking->fase_vista++;
+        tocar_som(ranking->som, SOM_MOVER);
+    }
+
     if ((key[ALLEGRO_KEY_ESCAPE] & MENU_KEY_SEEN) || (key[ALLEGRO_KEY_ENTER] & MENU_KEY_SEEN)) {
         tocar_som(ranking->som, SOM_CONFIRMAR);
         return ACAO_VOLTAR_MENU;
@@ -103,6 +112,8 @@ void desenhar_ranking(Ranking* ranking, float disp_x, float disp_y) { // desenha
     al_clear_to_color(al_map_rgb(0, 0, 0));
 
     al_draw_text(ranking->fonte_titulo, vermelho, disp_x / 2, 40, ALLEGRO_ALIGN_CENTER, "RANKING");
+    const char* nomes[TOTAL_FASES] = { "FASE 1 - FACIL", "FASE 2 - MEDIO", "FASE 3 - DIFICIL" };
+    al_draw_textf(ranking->fonte, branco, disp_x / 2, 120, ALLEGRO_ALIGN_CENTER, "< %s >", nomes[f]);
 
     for (int i = 0; i < MAX_RANKING; i++) {
         float y = 185 + i * 44;
@@ -123,5 +134,5 @@ void desenhar_ranking(Ranking* ranking, float disp_x, float disp_y) { // desenha
         }
     }
 
-    al_draw_text(ranking->fonte_texto, cinza, disp_x / 2, 675, ALLEGRO_ALIGN_CENTER, "ENTER PARA VOLTAR AO MENU");
+    al_draw_text(ranking->fonte_texto, cinza, disp_x / 2, 675, ALLEGRO_ALIGN_CENTER, "SETAS TROCAM A FASE - ENTER VOLTA");
 }

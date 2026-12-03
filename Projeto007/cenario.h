@@ -32,6 +32,7 @@ void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* platafor
 void renderizar_documentos(ALLEGRO_BITMAP* sprite, Cenario coletaveis[]);
 bool chegou_saida(Personagem* jogador, Cenario* saida);
 void desenhar_saida(Cenario* saida);
+void reiniciar_coletaveis(void);
 void colisao_parede(NPC* npc, Cenario* plataforma);
 
 #endif // !cenario

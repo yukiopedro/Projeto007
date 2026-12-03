@@ -20,31 +20,75 @@ void iniciar_perguntas(Menu* alternativas, Menu* menu) { // monta o menu das 4 a
     alternativas->espaco = 75;
 }
 
-void iniciar_relatorio(Relatorio* relatorio) { // escreve as perguntas do relatório
-    relatorio->perguntas[0].enunciado = "Por que o Sputnik assustou os EUA?";
-    relatorio->perguntas[0].alternativas[0] = "A) Porque ele estava programado para cair em Nova York";
-    relatorio->perguntas[0].alternativas[1] = "B) Porque levava tripulantes armados para a Lua, representando uma ameaça direta";
-    relatorio->perguntas[0].alternativas[2] = "C) Porque bloqueou as rádios americanas, dificultando o acesso à informação";
-    relatorio->perguntas[0].alternativas[3] = "D) Porque significava que a URSS tinha foguetes de longo alcance";
-    relatorio->perguntas[0].correta = 3;
+void add_pergunta(Relatorio* r, int fase, int n, const char* enunciado, const char* a, const char* b, const char* c, const char* d, int correta) { // guarda uma pergunta. correta: 0 = A, 1 = B, 2 = C, 3 = D
+    r->perguntas[fase][n].enunciado = enunciado;
+    r->perguntas[fase][n].alternativas[0] = a;
+    r->perguntas[fase][n].alternativas[1] = b;
+    r->perguntas[fase][n].alternativas[2] = c;
+    r->perguntas[fase][n].alternativas[3] = d;
+    r->perguntas[fase][n].correta = correta;
+}
 
-    relatorio->perguntas[1].enunciado = "Como o sinal do Sputnik 1 era ouvido no rádio?";
-    relatorio->perguntas[1].alternativas[0] = "A) Um bipe repetido, como se fosse uma mensagem subliminar";
-    relatorio->perguntas[1].alternativas[1] = "B) Uma música militar, com informações escondidas na melodia";
-    relatorio->perguntas[1].alternativas[2] = "C) Era a voz de um astronauta russo, transmitindo informações secretas";
-    relatorio->perguntas[1].alternativas[3] = "D) Um ruído sem pausa, como se fosse um sinal de alerta";
-    relatorio->perguntas[1].correta = 0;
+void iniciar_relatorio(Relatorio* relatorio) { // escreve as perguntas do relatório de cada fase
+    relatorio->fase = 0;
 
-    relatorio->perguntas[2].enunciado = "O que aconteceu com o foguete americano Vanguard em 6 de dezembro de 1957?";
-    relatorio->perguntas[2].alternativas[0] = "A) Chegou à órbita com sucesso";
-    relatorio->perguntas[2].alternativas[1] = "B) Explodiu logo após decolar, deixando os EUA atrás na corrida espacial";
-    relatorio->perguntas[2].alternativas[2] = "C) Foi derrubado pela URSS, próximo da Estratosfera";
-    relatorio->perguntas[2].alternativas[3] = "D) Foi cancelado antes do lançamento, por motivos de segurança";
-    relatorio->perguntas[2].correta = 1;
+    add_pergunta(relatorio, 0, 0, "Por que o Sputnik assustou os EUA?",
+        "A) Porque ele estava programado para cair em Nova York",
+        "B) Porque levava tripulantes armados para a Lua, representando uma ameaça direta",
+        "C) Porque bloqueou as rádios americanas, dificultando o acesso à informação",
+        "D) Porque significava que a URSS tinha foguetes de longo alcance", 3);
+
+    add_pergunta(relatorio, 0, 1, "Como o sinal do Sputnik 1 era ouvido no rádio?",
+        "A) Um bipe repetido, como se fosse uma mensagem subliminar",
+        "B) Uma música militar, com informações escondidas na melodia",
+        "C) Era a voz de um astronauta russo, transmitindo informações secretas",
+        "D) Um ruído sem pausa, como se fosse um sinal de alerta", 0);
+
+    add_pergunta(relatorio, 0, 2, "O que aconteceu com o foguete americano Vanguard em 6 de dezembro de 1957?",
+        "A) Chegou à órbita com sucesso",
+        "B) Explodiu logo após decolar, deixando os EUA atrás na corrida espacial",
+        "C) Foi derrubado pela URSS, próximo da Estratosfera",
+        "D) Foi cancelado antes do lançamento, por motivos de segurança", 1);
+
+    // fase 2
+    add_pergunta(relatorio, 1, 0, "PERGUNTA 1 DA FASE 2 AQUI",
+        "A) ALTERNATIVA A AQUI", 
+        "B) ALTERNATIVA B AQUI", 
+        "C) ALTERNATIVA C AQUI", 
+        "D) ALTERNATIVA D AQUI", 0); // o numero no final é o indice da resposta certa
+
+    add_pergunta(relatorio, 1, 1, "PERGUNTA 2 DA FASE 2 AQUI",
+        "A) ALTERNATIVA A AQUI", 
+        "B) ALTERNATIVA B AQUI", 
+        "C) ALTERNATIVA C AQUI", 
+        "D) ALTERNATIVA D AQUI", 0);
+
+    add_pergunta(relatorio, 1, 2, "PERGUNTA 3 DA FASE 2 AQUI",
+        "A) ALTERNATIVA A AQUI", 
+        "B) ALTERNATIVA B AQUI", 
+        "C) ALTERNATIVA C AQUI", 
+        "D) ALTERNATIVA D AQUI", 0);
+
+	// fase 3
+    add_pergunta(relatorio, 2, 0, "PERGUNTA 1 DA FASE 3 AQUI",
+        "A) ALTERNATIVA A AQUI", 
+        "B) ALTERNATIVA B AQUI", 
+        "C) ALTERNATIVA C AQUI", 
+        "D) ALTERNATIVA D AQUI", 0);
+    add_pergunta(relatorio, 2, 1, "PERGUNTA 2 DA FASE 3 AQUI",
+        "A) ALTERNATIVA A AQUI", 
+        "B) ALTERNATIVA B AQUI", 
+        "C) ALTERNATIVA C AQUI", 
+        "D) ALTERNATIVA D AQUI", 0);
+    add_pergunta(relatorio, 2, 2, "PERGUNTA 3 DA FASE 3 AQUI",
+        "A) ALTERNATIVA A AQUI", 
+        "B) ALTERNATIVA B AQUI", 
+        "C) ALTERNATIVA C AQUI", 
+        "D) ALTERNATIVA D AQUI", 0);
 }
 
 void carregar_pergunta(Relatorio* relatorio, Menu* alternativas) { // coloca as alternativas da pergunta atual nos botões
-    Pergunta* p = &relatorio->perguntas[relatorio->atual];
+    Pergunta* p = &relatorio->perguntas[relatorio->fase][relatorio->atual];
 
     for (int i = 0; i < TOTAL_ALTERNATIVAS; i++) {
         alternativas->nomes[i] = p->alternativas[i];
@@ -103,7 +147,7 @@ int atualizar_relatorio(Relatorio* relatorio, Menu* alternativas, Partida* parti
             relatorio->escolhida = alternativas->opcao;
             relatorio->respondeu = true;
 
-            if (relatorio->escolhida == relatorio->perguntas[relatorio->atual].correta) {
+            if (relatorio->escolhida == relatorio->perguntas[relatorio->fase][relatorio->atual].correta) {
                 partida->acertos++;
             }
         }
@@ -152,7 +196,7 @@ void desenhar_relatorio(Relatorio* relatorio, Menu* alternativas, Partida* parti
         return;
     }
 
-    Pergunta* p = &relatorio->perguntas[relatorio->atual];
+    Pergunta* p = &relatorio->perguntas[relatorio->fase][relatorio->atual];
 
     al_draw_text(alternativas->fonte_titulo, vermelho, disp_x / 2, y1 + 30, ALLEGRO_ALIGN_CENTER, alternativas->titulo_baixo);
     al_draw_textf(alternativas->fonte_botao, branco, disp_x / 2, 150, ALLEGRO_ALIGN_CENTER, "PERGUNTA %d DE %d", relatorio->atual + 1, TOTAL_PERGUNTAS);
