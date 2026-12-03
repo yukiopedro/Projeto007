@@ -90,6 +90,12 @@ int main()
     ALLEGRO_DISPLAY* disp = al_create_display(disp_x, disp_y);
     check(disp, "display");
 
+    ALLEGRO_BITMAP* icone = al_load_bitmap("assets/icone.png");
+    if (icone != NULL) {
+        al_set_display_icon(disp, icone);
+        al_destroy_bitmap(icone);
+    }
+
     float largura_tela = al_get_display_width(disp);
     float altura_tela = al_get_display_height(disp);
 
