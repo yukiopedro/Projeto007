@@ -5,6 +5,7 @@
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_ttf.h>
 #include "menu.h"
+#include "fases.h"
 
 #define TELA_MENU 0
 #define TELA_JOGO 1
@@ -28,7 +29,7 @@
 #define KEY_DOWN 2
 #endif
 
-#define MAX_LINHAS 10
+#define MAX_LINHAS 12
 
 typedef struct TelaTexto {
     const char* titulo;
@@ -43,10 +44,11 @@ typedef struct TelaTexto {
 #define AVISO_LINHAS 4
 
 typedef struct Diario {
-    const char* contexto;
-    const char* titulo[TOTAL_DOCUMENTOS];
-    const char* texto[TOTAL_DOCUMENTOS];
+    const char* contexto[TOTAL_FASES];
+    const char* titulo[TOTAL_FASES][TOTAL_DOCUMENTOS];
+    const char* texto[TOTAL_FASES][TOTAL_DOCUMENTOS];
     bool coletado[TOTAL_DOCUMENTOS];
+    int fase;
     int aviso;
     ALLEGRO_FONT* fonte;
     ALLEGRO_FONT* fonte_aviso;

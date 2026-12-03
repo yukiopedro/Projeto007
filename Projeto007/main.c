@@ -59,10 +59,12 @@ Cenario coletaveis[TOTAL_DOCUMENTOS_FASE];
 Cenario saida;
 
 
-void reiniciar_jogo(Diario* diario, Partida* partida, float disp_x, float disp_y) { // reinicia o jogo
+void reiniciar_jogo(Diario* diario, Partida* partida, GRANADA* granada) { // reinicia o jogo
     carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
     reiniciar_diario(diario);
     reiniciar_partida(partida);
+    granada->used = false;
+    tiro.used = false;
 }
 
 int main()
@@ -224,6 +226,7 @@ int main()
                     copiar_nome(partida.nome, fases.nome);
                     partida.fase = fases.atual;
                     lvl_atual = LEVELS[fases.atual];
+                    diario.fase = fases.atual;
                     carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
                     reiniciar_nome(&fases);
                     tela = TELA_JOGO;
@@ -262,7 +265,7 @@ int main()
                 if (acao == ACAO_VOLTAR_MENU) {
                     ranking.fase_vista = partida.fase;
                     tela = TELA_RANKING;
-                    reiniciar_jogo(&diario, &partida, disp_x, disp_y);
+                    reiniciar_jogo(&diario, &partida, &granada);
                 }
                 limpar_teclas(key);
                 limpar_mouse(&mouse);
@@ -274,6 +277,7 @@ int main()
                 int acao = atualizar_confirmacao(&confirmacao, key, &mouse, disp_x);
 
                 if (acao == ACAO_SIM) {
+                    relatorio.fase = partida.fase;
                     reiniciar_relatorio(&relatorio, &alternativas);
                     tela = TELA_RELATORIO;
                 }
@@ -291,7 +295,7 @@ int main()
                 tela = atualizar_telas(tela, &menu, &pausa, &gameover, key, &mouse, disp_x, &done);
 
                 if ((tela_antes == TELA_PAUSA && tela == TELA_MENU) || (tela_antes == TELA_GAMEOVER && tela != TELA_GAMEOVER)) {
-                    reiniciar_jogo(&diario, &partida, disp_x, disp_y);
+                    reiniciar_jogo(&diario, &partida, &granada);
                 }
                 redraw = true;
                 break;
@@ -347,6 +351,7 @@ int main()
             }
 
             if (key[ALLEGRO_KEY_K] & KEY_SEEN) { // TEMPORÁRIO
+                relatorio.fase = partida.fase;
                 reiniciar_relatorio(&relatorio, &alternativas);
                 tela = TELA_RELATORIO;
             }

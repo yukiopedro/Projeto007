@@ -16,7 +16,7 @@ float x_cartao(float disp_x, int i) { // posições das fases
     return disp_x / 2 - CARTAO_W / 2 + (i - 1) * 400;
 }
 
-void iniciar_fases(Fases* fases, Menu* menu, const char* contexto_fase1) { // monta a tela de seleção. só a fase 1 existe por enquanto
+void iniciar_fases(Fases* fases, Menu* menu, const char** contextos) { // monta a tela de seleção.
     fases->fonte_titulo = menu->fonte_titulo;
     fases->fonte = menu->fonte_botao;
     fases->fonte_texto = al_load_ttf_font("assets/PressStart2P-Regular.ttf", 16, 0);
@@ -33,9 +33,9 @@ void iniciar_fases(Fases* fases, Menu* menu, const char* contexto_fase1) { // mo
     fases->existe[1] = true;
     fases->existe[2] = true;
 
-    fases->contexto[0] = contexto_fase1;
-    fases->contexto[1] = "EM DESENVOLVIMENTO";
-    fases->contexto[2] = "EM DESENVOLVIMENTO";
+    for (int i = 0; i < TOTAL_FASES; i++) {
+        fases->contexto[i] = contextos[i];
+    }
 }
 
 void reiniciar_nome(Fases* fases) { // apaga o nome digitado

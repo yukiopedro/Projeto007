@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include "menu.h"
 #include "pontuacao.h"
+#include "fases.h"
 
 #define TOTAL_PERGUNTAS 3
 #define TOTAL_ALTERNATIVAS 4
@@ -15,7 +16,8 @@ typedef struct Pergunta {
 } Pergunta;
 
 typedef struct Relatorio {
-    Pergunta perguntas[TOTAL_PERGUNTAS];
+    Pergunta perguntas[TOTAL_FASES][TOTAL_PERGUNTAS];
+    int fase;
     int atual;
     bool respondeu;
     int escolhida;

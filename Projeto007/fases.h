@@ -20,7 +20,7 @@ typedef struct Fases {
     int tam_nome;
 } Fases;
 
-void iniciar_fases(Fases* fases, Menu* menu, const char* contexto_fase1);
+void iniciar_fases(Fases* fases, Menu* menu, const char** contextos);
 int atualizar_fases(Fases* fases, unsigned char* key, Mouse* mouse, float disp_x);
 void digitar_nome(Fases* fases, int unichar, int keycode);
 void desenhar_fases(Fases* fases, float disp_x, float disp_y);

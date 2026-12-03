@@ -106,3 +106,9 @@ void desenhar_saida(Cenario* saida) { // desenha a porta de saída
     al_draw_filled_rectangle(saida->x, saida->y, saida->x + saida->w, saida->y + saida->h, vermelho);
     al_draw_rectangle(saida->x, saida->y, saida->x + saida->w, saida->y + saida->h, branco, 2.0f);
 }
+
+void reiniciar_coletaveis(void) { // marca todos os documentos como não coletados
+    for (int i = 0; i < TOTAL_DOCUMENTOS_FASE; i++) {
+        coletados[i] = false;
+    }
+}
