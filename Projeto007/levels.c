@@ -18,13 +18,13 @@ const Level LEVEL_1 = {
 		{800, 300, 130, 12},
 		{0, 170, LARGURA_TELA, 12}
 	},
-	{ //colet·veis
+	{ //colet√°veis
 		{1190, ALTURA_TELA - ALTURA_CHAO},
 		{200, 170},
 		{900, 300}
 
 	},
-	{ //saÌda
+	{ //sa√≠da
 		1000, 170, 30, 50
 	},
 	{ //jogador
@@ -35,7 +35,6 @@ const Level LEVEL_1 = {
 const Level LEVEL_2 = {
 	{ //NPCs
 		{410, 180},
-		{810, 180},
 		{310, 350},
 		{860, 350},
 		{145, 480},
@@ -54,12 +53,12 @@ const Level LEVEL_2 = {
 		{710, 560, 465, 12},
 		{LARGURA_TELA*3/4, 170, LARGURA_TELA/4, 12}
 	},
-	{ //colet·veis
+	{ //colet√°veis
 		{310, 430},
 		{710, 560},
 		{710, 300}
 	},
-	{ //saÌda
+	{ //sa√≠da
 		1100, 170, 30, 50
 	},
 	{ //jogador
@@ -69,7 +68,7 @@ const Level LEVEL_2 = {
 
 const Level LEVEL_3 = {
 	{ //NPCs
-		{210, 510},
+		{210, 1100},
 		{550, 300},
 		{450, 250},
 		{800, 250}
@@ -80,19 +79,17 @@ const Level LEVEL_3 = {
 		{-20, 0, 20, ALTURA_TELA},
 		{LARGURA_TELA, 0, 20, ALTURA_TELA},
 		{210, 560, 50, 12},
-		{365, 430, 50, 12},
-		{450, 300, 50, 12},
+		{365, 430, 235, 12},
+		{450, 300, 450, 12},
 		{300, 200, 50, 12},
-		{550, 430, 50, 12},
-		{800, 300, 50, 12},
 		{0, 70, LARGURA_TELA, 12}
 	},
-	{ //colet·veis
+	{ //colet√°veis
 		{300,200},
 		{550, 430},
 		{800, 300}
 	},
-	{ //saÌda
+	{ //sa√≠da
 		1000, 70, 30, 50
 	},
 	{ //jogador
@@ -140,7 +137,7 @@ void carregar_level(Level* lvl, NPC npcs[], int* total_npc, Cenario plataformas[
 	criar_player(player, lvl->jogador[0], lvl->jogador[1]);
 }
 
-//renderiza os elementos da fase (o movimento do espi„o n„o est· aqui)
+//renderiza os elementos da fase (o movimento do espi√£o n√£o est√° aqui)
 void rodar_level(Personagem* spy, NPC guardas[], int npc_count, Cenario plataformas[], int cenario_count, Cenario coletaveis[], Cenario* saida, ALLEGRO_BITMAP* spritesheet, ALLEGRO_BITMAP* sprite_plat, ALLEGRO_BITMAP* sprite_doc, int frames, bool ativo) {
 	for (int i = 0; i < npc_count; i++) {
 		NPC* g = guardas + i;
