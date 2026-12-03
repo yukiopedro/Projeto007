@@ -35,10 +35,10 @@ const Level LEVEL_1 = {
 const Level LEVEL_2 = {
 	{ //NPCs
 		{410, 180},
-		{810, 180},
 		{310, 350},
 		{860, 350},
-		{145, 480}
+		{145, 480},
+		{900, 480}
 	},
 	{ // plataformas
 		{0, ALTURA_TELA - ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
