@@ -8,6 +8,7 @@
 
 typedef struct Tiro {
     float x, y, dx, dy;
+    double cooldown_fim;
     int frame;
     bool used;
     bool colide;
@@ -15,6 +16,7 @@ typedef struct Tiro {
 
 #define TIRO_LARGURA 20.0f
 #define TIRO_ALTURA 5.00f
+#define TIRO_COOLDOWN_SEGUNDOS 5.0
 
 extern bool tiro_solicitado;
 extern ALLEGRO_BITMAP* imagem_tiro;
