@@ -360,6 +360,11 @@ int main()
                 jogar_solicitado = false;
             }
             atualizar_granada(&granada, plataformas, cenario_count);
+            int guardas_atingidos = bang(&granada, guardas, npc_count);
+            if (guardas_atingidos > 0) {
+                partida.guardas_fora += guardas_atingidos;
+                tocar_som(&som, SOM_GOLPE);
+            }
 
             if (tiro_solicitado) {
                 if (atirar(&tiro, &spy)) {
