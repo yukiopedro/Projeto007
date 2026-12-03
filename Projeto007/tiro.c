@@ -5,9 +5,9 @@ ALLEGRO_BITMAP* imagem_tiro = NULL;
 
 bool atirar(Tiro* tiro, const Personagem* spy) {
 
-	if (tiro->used)
+	double agora = al_get_time();
+	if (tiro->used || agora < tiro->cooldown_fim)
 		return false;
-
 
 	tiro->x = spy->sentido ? spy->x + spy->tam_x : spy->x - TIRO_LARGURA;
 	tiro->y = spy->y + (spy->tam_y - TIRO_ALTURA) / 2.0f;
@@ -16,6 +16,7 @@ bool atirar(Tiro* tiro, const Personagem* spy) {
 	tiro->frame = 0;
 	tiro->used = true;
 	tiro->colide = false;
+	tiro->cooldown_fim = agora + TIRO_COOLDOWN_SEGUNDOS;
 	return true;
 
 }
@@ -95,6 +96,7 @@ bool incapacitar(Tiro* tiro, NPC* guarda) {
 
 	guarda->desmaiado = TEMPO_DESMAIADO;
 	tiro->used = false;
+
 	return true;
 }
 
