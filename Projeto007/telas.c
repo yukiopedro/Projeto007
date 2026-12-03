@@ -38,6 +38,12 @@ void iniciar_creditos(TelaTexto* tela) { // preenche a tela de créditos
     add_linha(tela, "DAVI GERMANO", NULL);
     add_linha(tela, "PEDRO AUGUSTO", NULL);
     add_linha(tela, "PEDRO YUKIO", NULL);
+    add_linha(tela, "", NULL);
+    add_linha(tela, "COVERT AFFAIR - KEVIN MACLEOD (CC BY 4.0)", NULL);
+    add_linha(tela, "INTRUDER 1/2 E ENCOUNTER - MGS (KONAMI)", NULL);
+    add_linha(tela, "FONTE: PRESS START 2P - CODEMAN38 (OFL)", NULL);
+    add_linha(tela, "", NULL);
+    add_linha(tela, "FEITO EM C COM ALLEGRO 5", NULL);
 }
 
 void desenhar_tela_texto(TelaTexto* tela, ALLEGRO_FONT* fonte_titulo, ALLEGRO_FONT* fonte_texto, float disp_x) { // desenha título e linhas

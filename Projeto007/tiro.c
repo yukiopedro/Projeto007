@@ -12,6 +12,7 @@ bool atirar(Tiro* tiro, const Personagem* spy) {
 	tiro->x = spy->sentido ? spy->x + spy->tam_x : spy->x - TIRO_LARGURA;
 	tiro->y = spy->y + (spy->tam_y - TIRO_ALTURA) / 2.0f;
 	tiro->dx = spy->sentido ? 10.0f : -10.0f;
+	tiro->esquerda = !spy->sentido;
 	tiro->dy = 0;
 	tiro->frame = 0;
 	tiro->used = true;
@@ -78,7 +79,7 @@ void desenhar_tiro(const Tiro* tiro)
 			al_get_bitmap_height(imagem_tiro),
 			tiro->x, tiro->y,
 			TIRO_LARGURA, TIRO_ALTURA,
-			0
+			tiro->esquerda ? ALLEGRO_FLIP_HORIZONTAL : 0
 		);
 	}
 

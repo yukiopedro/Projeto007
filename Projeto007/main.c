@@ -106,11 +106,11 @@ int main()
     al_translate_transform(&tela_cheia, desloc_x, desloc_y);
     al_use_transform(&tela_cheia);
 
-    imagem_granada = al_load_bitmap("granada.png");
-    check(imagem_granada, "granada.png");
+    imagem_granada = al_load_bitmap("assets/granada.png");
+    check(imagem_granada, "assets/granada.png");
 
-    imagem_tiro = al_load_bitmap("tiro.jpg");
-    check(imagem_tiro, "tiro.jpg");
+    imagem_tiro = al_load_bitmap("assets/tiro.png");
+    check(imagem_tiro, "assets/tiro.png");
 
     Menu menu;
     check(iniciar_menu(&menu), "menu");
