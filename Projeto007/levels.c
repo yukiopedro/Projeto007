@@ -20,8 +20,8 @@ const Level LEVEL_1 = {
 	},
 	{ //coletáveis
 		{1190, ALTURA_TELA - ALTURA_CHAO},
-		{410, 220},
-		{1010, 350}
+		{200, 170},
+		{900, 300}
 
 	},
 	{ //saída
