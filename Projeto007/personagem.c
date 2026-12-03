@@ -19,7 +19,7 @@ void inputs_player(Personagem* player, char key[]) {
 
     if ((key[ALLEGRO_KEY_W] || key[ALLEGRO_KEY_SPACE]) && player->grounded) {
         player->grounded = false;
-        player->vel_y = -50;
+        player->vel_y = -40;
     }
     if (key[ALLEGRO_KEY_A]) {
         player->vel_x = VEL_PERSONAGENS * -1;
@@ -69,7 +69,6 @@ void mover_NPC(NPC* npc) {
     npc->cone_x += npc->p.vel_x;
     npc->cone_y += npc->p.vel_y;
     alinhar_lanterna(npc);
-    //TODO: trocar teste por uma fuñção de colisão com paredes, quando existir
     if (npc->p.x <= 0 || npc->p.x >= 1260-npc->p.tam_x) {
         npc->p.x -= npc->p.vel_x;
         npc->p.sentido = !npc->p.sentido;

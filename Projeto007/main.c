@@ -43,6 +43,8 @@ bool colisao(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
     return true;
 
 }
+Level* lvl_atual = &LEVEL_1;
+
 
 Personagem spy;
 Tiro tiro;
@@ -58,7 +60,7 @@ Cenario saida;
 
 
 void reiniciar_jogo(Diario* diario, Partida* partida, float disp_x, float disp_y) { // reinicia o jogo
-    carregar_level(&LEVEL_1, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
+    carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
     reiniciar_diario(diario);
     reiniciar_partida(partida);
 }
@@ -221,7 +223,8 @@ int main()
                 if (acao == ACAO_JOGAR) {
                     copiar_nome(partida.nome, fases.nome);
                     partida.fase = fases.atual;
-                    carregar_level(&LEVEL_1, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
+                    lvl_atual = LEVELS[fases.atual];
+                    carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
                     reiniciar_nome(&fases);
                     tela = TELA_JOGO;
                 }
@@ -310,7 +313,7 @@ int main()
                     partida.documentos++;
                     tocar_som(&som, SOM_COLETA);
                 }
-                if (chegou_saida(spy, &saida) && (key[ALLEGRO_KEY_E] & KEY_SEEN)) {
+                if (chegou_saida(&spy, &saida) && (key[ALLEGRO_KEY_E] & KEY_SEEN)) {
                     confirmacao.opcao = 1;
                     tela = TELA_CONFIRMA_SAIDA;
                 }
@@ -441,7 +444,7 @@ int main()
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
             al_draw_bitmap(sprite_fundo, 0, 0, 0);
-            rodar_level(&LEVEL_1, &spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
+            rodar_level(&spy, guardas, npc_count, plataformas, cenario_count, coletaveis, &saida, 
                         spritesheet, sprite_plataforma, sprite_documento, total_frames, tela == TELA_JOGO);
             desenhar_granada(&granada);
             desenhar_tiro(&tiro);
@@ -473,10 +476,6 @@ int main()
             }
 
             mover_player(&spy);
-
-
-            if (spy.y + spy.tam_y >= disp_y || spy.y <= 0)
-                spy.vel_y *= -1;
 
             if (spy.tam_x + spy.x >= disp_x) {
                 spy.x = disp_x - spy.tam_x;
