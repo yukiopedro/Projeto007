@@ -309,7 +309,7 @@ int main()
                     partida.documentos++;
                     tocar_som(&som, SOM_COLETA);
                 }
-                if (chegou_saida(spy, &saida) && (key[ALLEGRO_KEY_E] & KEY_SEEN)) {
+                if (chegou_saida(&spy, &saida) && (key[ALLEGRO_KEY_E] & KEY_SEEN)) {
                     confirmacao.opcao = 1;
                     tela = TELA_CONFIRMA_SAIDA;
                 }
@@ -442,10 +442,6 @@ int main()
             }
 
             mover_player(&spy);
-
-
-            if (spy.y + spy.tam_y >= disp_y || spy.y <= 0)
-                spy.vel_y *= -1;
 
             if (spy.tam_x + spy.x >= disp_x) {
                 spy.x = disp_x - spy.tam_x;

@@ -166,17 +166,20 @@ void rodar_level(Personagem* spy, NPC guardas[], int npc_count, Cenario platafor
 			if (ativo) g->alerta--;
 		}
 	}
+	spy->grounded = false;
+	for (int i = 0; i < npc_count; i++) (guardas+i)->p.grounded = false;
 
 	for (int i = 0; i < cenario_count; i++) {
 		renderizar_plataformas(sprite_plat, plataformas + i);
 		for (int j = 0; j < npc_count; j++) {
-			if (!(guardas+j)->p.grounded)
-				colisao_plataforma(&(guardas + j)->p, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas + i);
+			
+			colisao_plataforma(&(guardas + j)->p, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas + i);
+			colisao_cenario(guardas+j, plataformas+i);
 		}
-		if (!spy->grounded)
-			colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
+		colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
+		colisao_cenario(spy, plataformas+i);
 	}
 	renderizar_documentos(sprite_doc, coletaveis);
 	desenhar_saida(saida);
-	chegou_saida(*spy, saida);
+	chegou_saida(spy, saida);
 }

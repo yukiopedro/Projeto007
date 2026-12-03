@@ -10,8 +10,8 @@
 // Spritesheet
 #define LOCAL_SPRITESHEET "assets/spritesheet.png"
 // Constantes de velocidaade
-#define GRAVIDADE 8
-#define VEL_TERMINAL 50
+#define GRAVIDADE 6
+#define VEL_TERMINAL 40
 #define VEL_PERSONAGENS 8
 #define ATRITO 2.0f
 #define ALCANCE_BARULHO 300

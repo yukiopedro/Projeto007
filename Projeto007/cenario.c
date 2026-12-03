@@ -16,11 +16,11 @@ void add_plataforma(Cenario *plataforma, float x, float y, float w, float h) {
     plataforma->h = h;
 }
 
-bool se_tocam(Personagem a, Cenario b) {
-    if (a.x < b.x + b.w) {
-        if (a.x + a.tam_x > b.x) {
-            if (a.y < b.y + b.h) {
-                if (a.y + a.tam_y > b.y) {
+bool se_tocam(Personagem* a, Cenario* b) {
+    if (a->x < b->x + b->w) {
+        if (a->x + a->tam_x > b->x) {
+            if (a->y < b->y + b->h) {
+                if (a->y + a->tam_y > b->y) {
                     return true;
                 }
             }
@@ -29,7 +29,7 @@ bool se_tocam(Personagem a, Cenario b) {
     return false;
 }
 
-bool colisao_cenario(Personagem r, Cenario p) { // retorna true se o personagem bate em alguma plataforma (chão, teto e paredes)
+bool colisao_cenario(Personagem* r, Cenario* p) { // retorna true se o personagem bate em alguma plataforma (chão, teto e paredes)
     if (se_tocam(r, p))
         return true;
     return false;
@@ -43,7 +43,7 @@ int coletar_cenario(Personagem jogador, Cenario coletaveis[]) { // retorna o nú
     alcance.tam_y += 2 * ALCANCE_COLETA;
 
     for (int i = 0; i < TOTAL_DOCUMENTOS_FASE; i++) {
-        if (!coletados[i] && se_tocam(alcance, coletaveis[i])) {
+        if (!coletados[i] && se_tocam(&alcance, coletaveis+i)) {
             coletados[i] = true;
             return i;
         }
@@ -76,9 +76,9 @@ void renderizar_documentos(ALLEGRO_BITMAP* sprite, Cenario coletaveis[]) { // de
     }
 }
 
-void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* plataforma) {
-    if (jogador->vel_y < 0)
-        return;
+void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* plataforma) {  
+    //if (jogador->vel_y < 0)
+      //  return;
     
     bool sobrepoe_plataforma =
         jogador->x < plataforma->x + plataforma->w &&
@@ -93,11 +93,10 @@ void colisao_plataforma(Personagem* jogador, float y_anterior, Cenario* platafor
         jogador->vel_y = 0;
         jogador->grounded = true;
     }
-
 }
 
-bool chegou_saida(Personagem jogador, Cenario* saida) { // retorna true se o jogador está encostado na porta de saída
-    return se_tocam(jogador, *saida);
+bool chegou_saida(Personagem* jogador, Cenario* saida) { // retorna true se o jogador está encostado na porta de saída
+    return se_tocam(jogador, saida);
 }
 
 void desenhar_saida(Cenario* saida) { // desenha a porta de saída
