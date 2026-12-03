@@ -20,8 +20,8 @@ const Level LEVEL_1 = {
 	},
 	{ //coletáveis
 		{1190, ALTURA_TELA - ALTURA_CHAO},
-		{410, 220},
-		{1010, 350}
+		{200, 170},
+		{900, 300}
 
 	},
 	{ //saída
@@ -34,13 +34,12 @@ const Level LEVEL_1 = {
 
 const Level LEVEL_2 = {
 	{ //NPCs
-		{100, 100},
-		{410, 220},
-		{910, 220},
+		{410, 180},
+		{810, 180},
 		{310, 350},
-		{1010, 350},
+		{860, 350},
 		{145, 480},
-		{1175, 480}
+		{900, 480}
 	},
 	{ // plataformas
 		{0, ALTURA_TELA - ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
@@ -71,9 +70,9 @@ const Level LEVEL_2 = {
 const Level LEVEL_3 = {
 	{ //NPCs
 		{210, 510},
-		{550, 380},
-		{450, 350},
-		{800, 350}
+		{550, 300},
+		{450, 250},
+		{800, 250}
 	},
 	{ // plataformas
 		{0, ALTURA_TELA - ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
@@ -175,6 +174,7 @@ void rodar_level(Personagem* spy, NPC guardas[], int npc_count, Cenario platafor
 			
 			colisao_plataforma(&(guardas + j)->p, (guardas + j)->p.y - (guardas + j)->p.vel_y, plataformas + i);
 			colisao_cenario(guardas+j, plataformas+i);
+			colisao_parede(guardas + j, plataformas + i);
 		}
 		colisao_plataforma(spy, spy->y - spy->vel_y, plataformas + i);
 		colisao_cenario(spy, plataformas+i);

@@ -106,3 +106,15 @@ void desenhar_saida(Cenario* saida) { // desenha a porta de saída
     al_draw_filled_rectangle(saida->x, saida->y, saida->x + saida->w, saida->y + saida->h, vermelho);
     al_draw_rectangle(saida->x, saida->y, saida->x + saida->w, saida->y + saida->h, branco, 2.0f);
 }
+
+// Impede o guarda de cair
+void colisao_parede(NPC* npc, Cenario* plataforma) {
+    Cenario plat = *plataforma;
+    plat.y -= 5;
+    if (se_tocam(npc, &plat)) {
+        if (npc->p.x + npc->p.tam_x + npc->p.vel_x > plataforma->x + plataforma->w || npc->p.x + npc->p.vel_x < plataforma->x) {
+            npc->p.x -= npc->p.vel_x;
+            npc->p.sentido = !npc->p.sentido;
+        }
+    }
+}
