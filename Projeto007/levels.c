@@ -71,7 +71,8 @@ const Level LEVEL_3 = {
 		{210, 1100},
 		{550, 300},
 		{450, 250},
-		{800, 250}
+		{800, 250},
+		{150, 650}
 	},
 	{ // plataformas
 		{0, ALTURA_TELA - ALTURA_CHAO, LARGURA_TELA, ALTURA_CHAO},
@@ -93,7 +94,7 @@ const Level LEVEL_3 = {
 		1000, 70, 30, 50
 	},
 	{ //jogador
-		1100, 50
+		1100, 650
 	}
 };
 
