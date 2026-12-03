@@ -79,6 +79,7 @@ bool iniciar_diario(Diario* diario, ALLEGRO_FONT* fonte_titulo) { // escreve os 
     diario->fonte_aviso = al_load_ttf_font("assets/PressStart2P-Regular.ttf", AVISO_FONTE, 0);
     diario->fase = 0;
 
+    // fase 1
     diario->contexto[0] = "Estamos em 1957, em plena Guerra Fria. A União Soviética lançou o Sputnik, o primeiro satélite artificial da história, e os americanos olham para o céu com medo de estar ficando para trás na Corrida Espacial. Infiltrado na CIA, preciso encontrar os documentos que mostram o medo e os planos de Washington. Se me descobrirem, a missão e a minha vida acabam aqui.";
 
     diario->titulo[0][0] = "OUT 1957 - O FOGUETE R-7";
@@ -88,21 +89,29 @@ bool iniciar_diario(Diario* diario, ALLEGRO_FONT* fonte_titulo) { // escreve os 
     diario->titulo[0][2] = "06/12/1957 - FALHA DO VANGUARD";
     diario->texto[0][2] = "O foguete americano Vanguard explodiu logo após decolar, diante das câmeras. Os jornais falam em fracasso. Os EUA correm para tentar de novo.";
 
-    diario->contexto[1] = "CONTEXTO DA FASE 2 AQUI";
-    diario->titulo[1][0] = "DATA - TITULO DO DOCUMENTO 1 AQUI";
-    diario->texto[1][0] = "TEXTO DO DOCUMENTO 1 AQUI";
-    diario->titulo[1][1] = "DATA - TITULO DO DOCUMENTO 2 AQUI";
-    diario->texto[1][1] = "TEXTO DO DOCUMENTO 2 AQUI";
-    diario->titulo[1][2] = "DATA - TITULO DO DOCUMENTO 3 AQUI";
-    diario->texto[1][2] = "TEXTO DO DOCUMENTO 3 AQUI";
+    // fase 2
+    diario->contexto[1] = "Outubro de 1962. O mundo está à beira de uma guerra nuclear: a URSS instalou mísseis em Cuba, a poucos quilômetros dos EUA, e Washington investiga a ilha. Infiltrado na inteligência americana, preciso descobrir o que a CIA sabe sobre nossas instalações antes que os documentos cheguem ao alto comando. Se descobrirem tudo, a crise sai do controle.";
 
-    diario->contexto[2] = "CONTEXTO DA FASE 3 AQUI";
-    diario->titulo[2][0] = "DATA - TITULO DO DOCUMENTO 1 AQUI";
-    diario->texto[2][0] = "TEXTO DO DOCUMENTO 1 AQUI";
-    diario->titulo[2][1] = "DATA - TITULO DO DOCUMENTO 2 AQUI";
-    diario->texto[2][1] = "TEXTO DO DOCUMENTO 2 AQUI";
-    diario->titulo[2][2] = "DATA - TITULO DO DOCUMENTO 3 AQUI";
-    diario->texto[2][2] = "TEXTO DO DOCUMENTO 3 AQUI";
+    diario->titulo[1][0] = "15/10/1962 - DESCOBERTA DOS MÍSSEIS";
+    diario->texto[1][0] = "Fotos de um avião espião U-2 revelam lançadores de mísseis soviéticos perto de San Cristóbal. Washington tem provas de nossa presença.";
+
+    diario->titulo[1][1] = "19/10/1962 - AVALIAÇÃO DA AMEAÇA SOVIÉTICA";
+    diario->texto[1][1] = "Confirmada a presença de mísseis SS-4 em Cuba, com pelo menos oito lançadores em duas áreas. Os americanos já conhecem parte de nossa capacidade.";
+
+    diario->titulo[1][2] = "17/04/1961 - INVASÃO DA BAÍA DOS PORCOS";
+    diario->texto[1][2] = "Exilados cubanos treinados pela CIA invadem Cuba para derrubar Fidel Castro, mas são derrotados. Washington aceita intervir na ilha.";
+
+    // fase 3
+    diario->contexto[2] = "Estamos em 1975, em plena Guerra Fria. A América do Sul vive sob ditaduras militares que veem qualquer oposição como ameaça. Infiltrado nos serviços secretos, preciso descobrir como funciona a rede chamada Operação Condor. Cada documento revela parte de um plano de perseguição além das fronteiras. Se descobrirem minha identidade, desapareço sem deixar rastros.";
+
+    diario->titulo[2][0] = "25/11/1975 - REUNIÃO SECRETA";
+    diario->texto[2][0] = "Os serviços secretos de Argentina, Bolívia, Chile, Paraguai e Uruguai se reúnem em Santiago, a convite da DINA, para criar uma rede contra opositores políticos.";
+
+    diario->titulo[2][1] = "28/11/1975 - NASCE A CONDOR";
+    diario->texto[2][1] = "A reunião cria o Sistema Condor. Os países combinam compartilhar arquivos de inteligência e coordenar ações contra seus adversários políticos.";
+
+    diario->titulo[2][2] = "25/06/1976 - UMA REDE INTERNACIONAL";
+    diario->texto[2][2] = "Relatório secreto da CIA: a Condor amplia sua atuação com operações clandestinas fora da América do Sul. O Brasil também participa, ameaçando opositores no exílio.";
 
     reiniciar_diario(diario);
     return true;

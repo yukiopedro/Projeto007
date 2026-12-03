@@ -102,11 +102,7 @@ void renderizar_estado(Personagem* p, ALLEGRO_BITMAP* spritesheet, int estado) {
     int bandeira = 0;
     if (!p->sentido) bandeira = ALLEGRO_FLIP_HORIZONTAL; // virado para a esquerda
 
-    al_draw_scaled_bitmap(
-        spritesheet,
-        estado * SPRITE_W, p->tipo * SPRITE_H, SPRITE_W, SPRITE_H,
-        p->x, p->y, p->tam_x, p->tam_y,
-        bandeira);
+    al_draw_scaled_bitmap(spritesheet, estado * SPRITE_W, p->tipo * SPRITE_H, SPRITE_W, SPRITE_H, p->x, p->y, p->tam_x, p->tam_y, bandeira);
 }
 
 // Função que renderizam personagens

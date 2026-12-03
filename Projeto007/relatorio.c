@@ -32,6 +32,7 @@ void add_pergunta(Relatorio* r, int fase, int n, const char* enunciado, const ch
 void iniciar_relatorio(Relatorio* relatorio) { // escreve as perguntas do relatório de cada fase
     relatorio->fase = 0;
 
+    // fase 1
     add_pergunta(relatorio, 0, 0, "Por que o Sputnik assustou os EUA?",
         "A) Porque ele estava programado para cair em Nova York",
         "B) Porque levava tripulantes armados para a Lua, representando uma ameaça direta",
@@ -51,40 +52,42 @@ void iniciar_relatorio(Relatorio* relatorio) { // escreve as perguntas do relat�
         "D) Foi cancelado antes do lançamento, por motivos de segurança", 1);
 
     // fase 2
-    add_pergunta(relatorio, 1, 0, "PERGUNTA 1 DA FASE 2 AQUI",
-        "A) ALTERNATIVA A AQUI", 
-        "B) ALTERNATIVA B AQUI", 
-        "C) ALTERNATIVA C AQUI", 
-        "D) ALTERNATIVA D AQUI", 0); // o numero no final é o indice da resposta certa
+    add_pergunta(relatorio, 1, 0, "Como os Estados Unidos descobriram a presença de mísseis soviéticos em Cuba?",
+        "A) Por meio de soldados americanos infiltrados nas bases soviéticas",
+        "B) Após uma denúncia pública do governo cubano",
+        "C) Por fotografias obtidas em voos de reconhecimento com aviões U-2",
+        "D) Por uma transmissão de rádio enviada diretamente por Khrushchev", 2);
 
-    add_pergunta(relatorio, 1, 1, "PERGUNTA 2 DA FASE 2 AQUI",
-        "A) ALTERNATIVA A AQUI", 
-        "B) ALTERNATIVA B AQUI", 
-        "C) ALTERNATIVA C AQUI", 
-        "D) ALTERNATIVA D AQUI", 0);
+    add_pergunta(relatorio, 1, 1, "Qual era a principal preocupação dos Estados Unidos ao identificar os mísseis soviéticos em Cuba?",
+        "A) A possibilidade de Cuba bloquear o comércio marítimo americano",
+        "B) A proximidade dos mísseis nucleares com o território americano",
+        "C) A construção de uma base espacial soviética no Caribe",
+        "D) A possibilidade de a União Soviética controlar o Canal do Panamá", 1);
 
-    add_pergunta(relatorio, 1, 2, "PERGUNTA 3 DA FASE 2 AQUI",
-        "A) ALTERNATIVA A AQUI", 
-        "B) ALTERNATIVA B AQUI", 
-        "C) ALTERNATIVA C AQUI", 
-        "D) ALTERNATIVA D AQUI", 0);
+    add_pergunta(relatorio, 1, 2, "O que aconteceu durante a Invasão da Baía dos Porcos, em abril de 1961?",
+        "A) Tropas soviéticas invadiram Cuba para derrubar Fidel Castro",
+        "B) Os Estados Unidos ocuparam Havana e instalaram um novo governo",
+        "C) Exilados cubanos, treinados e financiados pela CIA, tentaram invadir Cuba, mas foram derrotados",
+        "D) Fidel Castro abandonou o poder após um acordo com os americanos", 2);
 
 	// fase 3
-    add_pergunta(relatorio, 2, 0, "PERGUNTA 1 DA FASE 3 AQUI",
-        "A) ALTERNATIVA A AQUI", 
-        "B) ALTERNATIVA B AQUI", 
-        "C) ALTERNATIVA C AQUI", 
-        "D) ALTERNATIVA D AQUI", 0);
-    add_pergunta(relatorio, 2, 1, "PERGUNTA 2 DA FASE 3 AQUI",
-        "A) ALTERNATIVA A AQUI", 
-        "B) ALTERNATIVA B AQUI", 
-        "C) ALTERNATIVA C AQUI", 
-        "D) ALTERNATIVA D AQUI", 0);
-    add_pergunta(relatorio, 2, 2, "PERGUNTA 3 DA FASE 3 AQUI",
-        "A) ALTERNATIVA A AQUI", 
-        "B) ALTERNATIVA B AQUI", 
-        "C) ALTERNATIVA C AQUI", 
-        "D) ALTERNATIVA D AQUI", 0);
+    add_pergunta(relatorio, 2, 0, "Qual era o principal objetivo da Operação Condor?",
+        "A) Criar uma aliança econômica entre as ditaduras sul-americanas",
+        "B) Compartilhar informações e coordenar a perseguição de opositores políticos",
+        "C) Organizar uma defesa militar contra uma possível invasão soviética",
+        "D) Derrubar governos aliados da União Soviética na Europa", 1);
+
+    add_pergunta(relatorio, 2, 1, "Onde aconteceu a reunião que deu origem à Operação Condor, em 1975?",
+        "A) Buenos Aires, Argentina",
+        "B) Brasília, Brasil",
+        "C) Santiago, Chile",
+        "D) Montevidéu, Uruguai", 2);
+
+    add_pergunta(relatorio, 2, 2, "O que mudou na atuação da Operação Condor com a ampliação de suas atividades?",
+        "A) Passou a atuar também em operações clandestinas fora da América do Sul",
+        "B) Abandonou o compartilhamento de informações entre os países",
+        "C) Transformou-se em uma organização de cooperação econômica",
+        "D) Limitou suas operações exclusivamente ao território chileno", 0);
 }
 
 void carregar_pergunta(Relatorio* relatorio, Menu* alternativas) { // coloca as alternativas da pergunta atual nos botões

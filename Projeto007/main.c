@@ -19,7 +19,6 @@
 #include "ranking.h"
 #include "granada.h"
 #include "levels.h"
-#include "save.h"
 #include "tiro.h"
 
 #pragma endregion
@@ -43,9 +42,7 @@ bool colisao(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
     return true;
 
 }
-Level* lvl_atual = &LEVEL_1;
-
-
+const Level* lvl_atual = &LEVEL_1;
 Personagem spy;
 Tiro tiro;
 
@@ -177,7 +174,7 @@ int main()
     bool rodando = true;
     int total_frames = 0;
     int alerta_guarda = 0;
-
+    int faixa_musica = MUSICA_MENU;
     int tela = TELA_MENU;
 
     ALLEGRO_EVENT event;
@@ -218,6 +215,16 @@ int main()
 
         case ALLEGRO_EVENT_TIMER:
             total_frames++;
+            if (tela == TELA_JOGO || tela == TELA_PAUSA || tela == TELA_CONTROLES_PAUSA || tela == TELA_DIARIO) {
+                faixa_musica = MUSICA_FASE1 + partida.fase;
+            }
+            else if (tela == TELA_GAMEOVER) {
+                faixa_musica = -1;
+            }
+            else if (tela != TELA_CONFIRMA_SAIDA) {
+                faixa_musica = MUSICA_MENU;
+            }
+            atualizar_musica(&som, faixa_musica);
 
             if (tela == TELA_FASES) {
                 int acao = atualizar_fases(&fases, key, &mouse, disp_x);
@@ -230,7 +237,7 @@ int main()
                     carregar_level(lvl_atual, guardas, &npc_count, plataformas, &cenario_count, coletaveis, &saida, &spy);
                     reiniciar_nome(&fases);
                     tela = TELA_JOGO;
-                }
+				}
                 if (acao == ACAO_VOLTAR_MENU) {
                     reiniciar_nome(&fases);
                     tela = TELA_MENU;
@@ -302,6 +309,12 @@ int main()
             }
 
             partida.frames++;
+            if (spy.grounded && (key[ALLEGRO_KEY_A] || key[ALLEGRO_KEY_D]) && !key[ALLEGRO_KEY_LCTRL]) {
+                bool correndo = key[ALLEGRO_KEY_LSHIFT];
+                int intervalo = correndo ? 8 : 14;
+                if (partida.frames % intervalo == 0)
+                    tocar_som(&som, correndo ? SOM_CORRIDA : SOM_PASSO);
+            }
             bool estava_no_chao = spy.grounded;
             inputs_player(&spy, key);
 
@@ -389,10 +402,6 @@ int main()
             if (key[ALLEGRO_KEY_ESCAPE] & KEY_SEEN) {
                 pausa.opcao = 0;
                 tela = TELA_PAUSA;
-            }
-
-            if (salvar() != 0 || escrever(&partida) != 0) {
-                return 1;
             }
 
             limpar_teclas(key);
