@@ -109,7 +109,7 @@ void desenhar_ranking(Ranking* ranking, float disp_x, float disp_y) { // desenha
 
     int f = ranking->fase_vista;
 
-    al_clear_to_color(al_map_rgb(0, 0, 0));
+    desenhar_fundo_telas();
 
     al_draw_text(ranking->fonte_titulo, vermelho, disp_x / 2, 40, ALLEGRO_ALIGN_CENTER, "RANKING");
     const char* nomes[TOTAL_FASES] = { "FASE 1 - FACIL", "FASE 2 - MEDIO", "FASE 3 - DIFICIL" };

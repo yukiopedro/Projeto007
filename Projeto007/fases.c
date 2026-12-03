@@ -99,7 +99,7 @@ void desenhar_fases(Fases* fases, float disp_x, float disp_y) { // desenha os ca
     ALLEGRO_COLOR vermelho = al_map_rgb(255, 0, 0);
     ALLEGRO_COLOR cinza = al_map_rgb(120, 120, 120);
 
-    al_clear_to_color(al_map_rgb(0, 0, 0));
+    desenhar_fundo_telas();
 
     al_draw_text(fases->fonte_titulo, vermelho, disp_x / 2, 30, ALLEGRO_ALIGN_CENTER, "SELECIONE A FASE");
 

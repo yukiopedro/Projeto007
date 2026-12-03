@@ -50,7 +50,7 @@ void desenhar_tela_texto(TelaTexto* tela, ALLEGRO_FONT* fonte_titulo, ALLEGRO_FO
     ALLEGRO_COLOR branco = al_map_rgb(255, 255, 255);
     ALLEGRO_COLOR vermelho = al_map_rgb(255, 0, 0);
 
-    al_clear_to_color(al_map_rgb(0, 0, 0));
+    desenhar_fundo_telas();
 
     al_draw_text(fonte_titulo, vermelho, disp_x / 2, 70, ALLEGRO_ALIGN_CENTER, tela->titulo);
 
@@ -198,7 +198,7 @@ void desenhar_diario(Diario* diario, float disp_x) { // desenha o contexto e os 
         }
     }
 
-    al_clear_to_color(al_map_rgb(0, 0, 0));
+    desenhar_fundo_diario();
     al_draw_text(diario->fonte_titulo, vermelho, disp_x / 2, 40, ALLEGRO_ALIGN_CENTER, "DIÁRIO");
 
     al_draw_text(diario->fonte, vermelho, 140, 150, 0, "CONTEXTO");

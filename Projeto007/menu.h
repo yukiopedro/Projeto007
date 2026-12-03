@@ -3,12 +3,18 @@
 
 #include <stdbool.h>
 #include <allegro5/allegro_font.h>
+#include <allegro5/allegro5.h>
 #include "mouse.h"
 #include "som.h"
 #include "pontuacao.h"
 
 #define TOTAL_OPCOES 5
 #define MENU_KEY_SEEN 1
+
+#define BTN_X 60
+#define BTN_W 340
+#define BTN_H 54
+#define BTN_INCLINACAO 18
 
 #define ACAO_NENHUMA 0
 #define ACAO_JOGAR 1
@@ -32,9 +38,14 @@ typedef struct Menu {
     const char* nomes[TOTAL_OPCOES];
     ALLEGRO_FONT* fonte_titulo;
     ALLEGRO_FONT* fonte_botao;
+    ALLEGRO_BITMAP* fundo;
     Som* som;
+    bool lateral;
 } Menu;
 
+extern ALLEGRO_BITMAP* fundo_telas;
+extern ALLEGRO_BITMAP* fundo_diario;
+extern ALLEGRO_BITMAP* fundo_relatorio;
 bool iniciar_menu(Menu* menu);
 bool escolher_opcao(Menu* menu, unsigned char* key, Mouse* mouse, float disp_x);
 int atualizar_menu(Menu* menu, unsigned char* key, Mouse* mouse, float disp_x);
@@ -50,5 +61,8 @@ void desenhar_gameover(Menu* gameover, Partida* partida, float disp_x, float dis
 void iniciar_confirmacao(Menu* confirmacao, Menu* menu);
 int atualizar_confirmacao(Menu* confirmacao, unsigned char* key, Mouse* mouse, float disp_x);
 void desenhar_confirmacao(Menu* confirmacao, float disp_x, float disp_y);
+void desenhar_fundo_telas(void);
+void desenhar_fundo_diario(void);
+void desenhar_fundo_relatorio(void);
 
 #endif // !menu

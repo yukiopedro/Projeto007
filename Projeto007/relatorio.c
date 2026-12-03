@@ -184,7 +184,7 @@ void desenhar_relatorio(Relatorio* relatorio, Menu* alternativas, Partida* parti
     float y1 = 40;
     float y2 = 680;
 
-    al_clear_to_color(preto);
+    desenhar_fundo_relatorio();
     al_draw_rectangle(x1, y1, x2, y2, branco, 4);
 
     if (relatorio->fim) {

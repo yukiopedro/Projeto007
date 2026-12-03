@@ -5,6 +5,10 @@
 #include <stdlib.h>
 #include "menu.h"
 
+ALLEGRO_BITMAP* fundo_telas = NULL;
+ALLEGRO_BITMAP* fundo_diario = NULL;
+ALLEGRO_BITMAP* fundo_relatorio = NULL;
+
 bool iniciar_menu(Menu* menu) { // carrega as fontes e preenche o menu principal
     if (!al_init_font_addon()) {
         return false;
@@ -13,6 +17,15 @@ bool iniciar_menu(Menu* menu) { // carrega as fontes e preenche o menu principal
         return false;
     }
 
+    menu->fundo = al_load_bitmap("assets/menu_fundo.png");
+    if (!menu->fundo) {
+        return false;
+    }
+
+    fundo_telas = al_load_bitmap("assets/fundo_telas.png");
+    fundo_diario = al_load_bitmap("assets/fundo_diario.png");
+    fundo_relatorio = al_load_bitmap("assets/fundo_relatorio.png");
+
     menu->fonte_titulo = al_load_ttf_font("assets/PressStart2P-Regular.ttf", 56, 0);
     menu->fonte_botao = al_load_ttf_font("assets/PressStart2P-Regular.ttf", 24, 0);
 
@@ -20,11 +33,12 @@ bool iniciar_menu(Menu* menu) { // carrega as fontes e preenche o menu principal
         return false;
     }
 
+    menu->lateral = true;
     menu->opcao = 0;
     menu->som = NULL;
     menu->total = TOTAL_OPCOES;
-    menu->y_inicial = 330;
-    menu->espaco = 60;
+    menu->y_inicial = 260;
+    menu->espaco = 70;
     menu->titulo_cima = "ESPECTRO";
     menu->titulo_baixo = "VERMELHO";
     menu->nomes[0] = "JOGAR";
@@ -57,6 +71,14 @@ void mover_opcao(Menu* menu, unsigned char* key) { // muda o botão escolhido co
 
 int botao_sob_mouse(Menu* menu, Mouse* mouse, float disp_x) { // retorna o número do botão que está embaixo do mouse, ou -1 se não tiver nenhum
     for (int i = 0; i < menu->total; i++) {
+        if (menu->lateral) {
+            float y_botao = menu->y_inicial + i * menu->espaco;
+            if (mouse_sobre(mouse, BTN_X, y_botao, BTN_W, BTN_H)) {
+                return i;
+            }
+            continue;
+        }
+
         float y = menu->y_inicial + i * menu->espaco;
         float larg = al_get_text_width(menu->fonte_botao, menu->nomes[i]);
 
@@ -113,24 +135,44 @@ int atualizar_menu(Menu* menu, unsigned char* key, Mouse* mouse, float disp_x) {
     return ACAO_NENHUMA;
 }
 
-void desenhar_menu(Menu* menu, float disp_x) { // desenha o título e os botões
-    ALLEGRO_COLOR branco = al_map_rgb(255, 255, 255);
-    ALLEGRO_COLOR vermelho = al_map_rgb(255, 0, 0);
-    ALLEGRO_COLOR cinza = al_map_rgb(120, 120, 120);
+void desenhar_menu(Menu* menu, float disp_x) { // desenha o fundo, o título e os botões
+    ALLEGRO_COLOR creme = al_map_rgb(235, 220, 190);
+    ALLEGRO_COLOR vermelho = al_map_rgb(205, 30, 30);
+    ALLEGRO_COLOR preto = al_map_rgb(20, 15, 10);
 
     al_clear_to_color(al_map_rgb(0, 0, 0));
+    if (menu->fundo) {
+        al_draw_bitmap(menu->fundo, 0, 0, 0);
+    }
 
-    al_draw_text(menu->fonte_titulo, cinza, disp_x / 2, 100, ALLEGRO_ALIGN_CENTER, menu->titulo_cima);
-    al_draw_text(menu->fonte_titulo, vermelho, disp_x / 2, 180, ALLEGRO_ALIGN_CENTER, menu->titulo_baixo);
+    al_draw_text(menu->fonte_titulo, preto, 64, 64, 0, menu->titulo_cima);
+    al_draw_text(menu->fonte_titulo, creme, 60, 60, 0, menu->titulo_cima);
+    al_draw_text(menu->fonte_titulo, preto, 64, 129, 0, menu->titulo_baixo);
+    al_draw_text(menu->fonte_titulo, vermelho, 60, 125, 0, menu->titulo_baixo);
 
     for (int i = 0; i < menu->total; i++) {
         float y = menu->y_inicial + i * menu->espaco;
-        ALLEGRO_COLOR cor = branco;
+        bool selecionado = (i == menu->opcao);
 
-        if (i == menu->opcao) {
-            cor = vermelho;
-        }
-        al_draw_text(menu->fonte_botao, cor, disp_x / 2, y, ALLEGRO_ALIGN_CENTER, menu->nomes[i]);
+        float x0 = BTN_X + BTN_INCLINACAO, x1 = BTN_X + BTN_W + BTN_INCLINACAO;
+        float x2 = BTN_X + BTN_W, x3 = BTN_X;
+        float y0 = y, y1 = y + BTN_H;
+
+        ALLEGRO_COLOR cor_fundo = selecionado ? creme : al_map_rgba(0, 0, 0, 170);
+        ALLEGRO_COLOR cor_texto = selecionado ? preto : creme;
+        ALLEGRO_COLOR cor_borda = selecionado ? preto : creme;
+
+        al_draw_filled_triangle(x0, y0, x1, y0, x2, y1, cor_fundo);
+        al_draw_filled_triangle(x0, y0, x2, y1, x3, y1, cor_fundo);
+
+        al_draw_line(x0, y0, x1, y0, cor_borda, 3);
+        al_draw_line(x1, y0, x2, y1, cor_borda, 3);
+        al_draw_line(x2, y1, x3, y1, cor_borda, 3);
+        al_draw_line(x3, y1, x0, y0, cor_borda, 3);
+
+        float larg_texto = al_get_text_width(menu->fonte_botao, menu->nomes[i]);
+        al_draw_text(menu->fonte_botao, cor_texto,
+            BTN_X + BTN_W / 2 + BTN_INCLINACAO / 2 - larg_texto / 2, y + 15, 0, menu->nomes[i]);
     }
 }
 
@@ -138,6 +180,9 @@ void iniciar_pausa(Menu* pausa, Menu* menu) { // monta o menu de pausa
     pausa->fonte_titulo = menu->fonte_titulo;
     pausa->fonte_botao = menu->fonte_botao;
     pausa->som = menu->som;
+
+    pausa->lateral = false;
+    pausa->fundo = NULL;
 
     pausa->titulo_cima = "";
     pausa->titulo_baixo = "PAUSADO";
@@ -206,6 +251,9 @@ void iniciar_gameover(Menu* gameover, Menu* menu) { // monta o menu da tela de g
     gameover->fonte_botao = menu->fonte_botao;
     gameover->som = menu->som;
 
+    gameover->lateral = false;
+    gameover->fundo = NULL;
+
     gameover->titulo_cima = "";
     gameover->titulo_baixo = "GAME OVER";
 
@@ -267,6 +315,9 @@ void iniciar_confirmacao(Menu* confirmacao, Menu* menu) { // monta a confirmaç�
     confirmacao->fonte_botao = menu->fonte_botao;
     confirmacao->som = menu->som;
 
+    confirmacao->lateral = false;
+    confirmacao->fundo = NULL;
+
     confirmacao->titulo_cima = "";
     confirmacao->titulo_baixo = "ATENÇÃO";
 
@@ -326,3 +377,14 @@ void desenhar_confirmacao(Menu* confirmacao, float disp_x, float disp_y) { // de
         al_draw_text(confirmacao->fonte_botao, cor, disp_x / 2, y, ALLEGRO_ALIGN_CENTER, confirmacao->nomes[i]);
     }
 }
+
+static void desenhar_fundo(ALLEGRO_BITMAP* fundo) {
+    al_clear_to_color(al_map_rgb(0, 0, 0));
+    if (fundo) {
+        al_draw_bitmap(fundo, 0, 0, 0);
+    }
+}
+
+void desenhar_fundo_telas(void) {desenhar_fundo(fundo_telas);}
+void desenhar_fundo_diario(void) {desenhar_fundo(fundo_diario);}
+void desenhar_fundo_relatorio(void) {desenhar_fundo(fundo_relatorio);}
