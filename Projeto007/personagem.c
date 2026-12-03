@@ -58,8 +58,10 @@ void alinhar_lanterna(NPC* npc) {
 
 // Move o NPC
 void mover_NPC(NPC* npc) {
-    if (!npc->p.grounded && npc->p.vel_y <= VEL_TERMINAL)
+    if (!npc->p.grounded && npc->p.vel_y <= VEL_TERMINAL) {
         npc->p.vel_y += GRAVIDADE;
+        npc->p.vel_x = 0;
+    }
     if (npc->p.grounded) {
         npc->p.vel_x = VEL_GUARDA * (npc->p.sentido ? 1 : -1);
     }
