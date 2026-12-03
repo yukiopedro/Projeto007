@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 #include <allegro5/allegro5.h>
-#include "personagem.h"
+#include "cenario.h"
 
 typedef struct GRANADA {
     float x, y, dx, dy;
@@ -21,7 +21,7 @@ extern bool jogar_solicitado;
 extern ALLEGRO_BITMAP* imagem_granada;
 
 void jogar_granada(GRANADA* g, const Personagem* spy);
-void atualizar_granada(GRANADA* g);
+void atualizar_granada(GRANADA* g, Cenario plataformas[], int total_plataformas);
 void desenhar_granada(const GRANADA* g);
 
 

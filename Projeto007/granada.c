@@ -17,7 +17,7 @@ void jogar_granada(GRANADA* g, const Personagem* spy)
     g->chao = false;
 }
 
-void atualizar_granada(GRANADA* g)
+void atualizar_granada(GRANADA* g, Cenario plataformas[], int total_plataformas)
 {
     if (!g->used)
         return;
@@ -41,7 +41,8 @@ void atualizar_granada(GRANADA* g)
     colisao.tam_y = GRANADA_ALTURA;
     colisao.vel_y = g->dy;
 
-    colisao_plataforma(&colisao, y_anterior);
+    for (int i = 0; i < total_plataformas && !colisao.grounded; i++)
+        colisao_plataforma(&colisao, y_anterior, plataformas + i);
 
     if (colisao.grounded) {
         g->y = colisao.y;
