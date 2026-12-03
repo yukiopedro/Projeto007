@@ -150,7 +150,6 @@
     <ClCompile Include="pontuacao.c" />
     <ClCompile Include="ranking.c" />
     <ClCompile Include="relatorio.c" />
-    <ClCompile Include="save.c" />
     <ClCompile Include="som.c" />
     <ClCompile Include="telas.c" />
     <ClCompile Include="personagem.c" />
@@ -170,7 +169,6 @@
     <ClInclude Include="relatorio.h" />
     <ClInclude Include="personagem.h" />
     <ClInclude Include="pontuacao.h" />
-    <ClInclude Include="save.h" />
     <ClInclude Include="som.h" />
     <ClInclude Include="telas.h" />
     <ClInclude Include="tiro.h" />

@@ -12,6 +12,7 @@ typedef struct Tiro {
     int frame;
     bool used;
     bool colide;
+    bool esquerda;
 } Tiro;
 
 #define TIRO_LARGURA 20.0f
