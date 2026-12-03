@@ -48,7 +48,7 @@ void atualizar_tiro(Tiro* tiro, Cenario plataformas[], int total_plataformas) {
 	colisao.tam_x = TIRO_LARGURA;
 	colisao.tam_y = TIRO_ALTURA;
 	for (int i = 0; i < total_plataformas; i++) {
-		if (!se_tocam(&colisao, plataformas + i))
+		if (!se_tocam(&colisao, plataformas+i))
 			continue;
 
 		tiro->dy = 0;

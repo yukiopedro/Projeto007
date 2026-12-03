@@ -112,3 +112,14 @@ void reiniciar_coletaveis(void) { // marca todos os documentos como não coletad
         coletados[i] = false;
     }
 }
+// Impede o guarda de cair
+void colisao_parede(NPC* npc, Cenario* plataforma) {
+    Cenario plat = *plataforma;
+    plat.y -= 5;
+    if (se_tocam(npc, &plat)) {
+        if (npc->p.x + npc->p.tam_x + npc->p.vel_x > plataforma->x + plataforma->w || npc->p.x + npc->p.vel_x < plataforma->x) {
+            npc->p.x -= npc->p.vel_x;
+            npc->p.sentido = !npc->p.sentido;
+        }
+    }
+}

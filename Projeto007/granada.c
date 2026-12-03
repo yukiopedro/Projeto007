@@ -1,4 +1,5 @@
 #include "granada.h"
+#include <allegro5/allegro_primitives.h>
 
 bool jogar_solicitado = false;
 ALLEGRO_BITMAP* imagem_granada = NULL;
@@ -15,6 +16,7 @@ void jogar_granada(GRANADA* g, const Personagem* spy)
     g->frame = 0;
     g->used = true;
     g->chao = false;
+    g->detonado = false;
 }
 
 void atualizar_granada(GRANADA* g, Cenario plataformas[], int total_plataformas)
@@ -55,7 +57,24 @@ void atualizar_granada(GRANADA* g, Cenario plataformas[], int total_plataformas)
 
 void desenhar_granada(const GRANADA* g)
 {
-    if (!g->used || !imagem_granada)
+    if (!g->used)
+        return;
+
+    if (g->detonado) {
+        float progresso = 1.0f - (float)g->frame / GRANADA_FADE_TICKS;
+        float raio = GRANADA_RAIO_EXPLOSAO * progresso;
+        float alpha = 1.0f - progresso;
+        ALLEGRO_COLOR cor = al_map_rgba_f(1.0f, 0.45f, 0.05f, alpha);
+        al_draw_circle(
+            g->x + GRANADA_LARGURA / 2.0f,
+            g->y + GRANADA_ALTURA / 2.0f,
+            raio,
+            cor,
+            4.0f
+        );
+    }
+
+    if (!imagem_granada)
         return;
 
     float alpha = g->chao
@@ -73,4 +92,42 @@ void desenhar_granada(const GRANADA* g)
         GRANADA_LARGURA, GRANADA_ALTURA,
         0
     );
+}
+
+int bang(GRANADA* g, NPC guardas[], int total_guardas)
+{
+    if (!g->used || !g->chao || g->detonado)
+        return 0;
+
+    g->detonado = true;
+    float centro_x = g->x + GRANADA_LARGURA / 2.0f;
+    float centro_y = g->y + GRANADA_ALTURA / 2.0f;
+    float raio_quadrado = GRANADA_RAIO_EXPLOSAO * GRANADA_RAIO_EXPLOSAO;
+    int atingidos = 0;
+
+    for (int i = 0; i < total_guardas; i++) {
+        NPC* guarda = guardas + i;
+        if (guarda->desmaiado > 0)
+            continue;
+
+        float ponto_x = centro_x;
+        float ponto_y = centro_y;
+        if (ponto_x < guarda->p.x)
+            ponto_x = guarda->p.x;
+        else if (ponto_x > guarda->p.x + guarda->p.tam_x)
+            ponto_x = guarda->p.x + guarda->p.tam_x;
+        if (ponto_y < guarda->p.y)
+            ponto_y = guarda->p.y;
+        else if (ponto_y > guarda->p.y + guarda->p.tam_y)
+            ponto_y = guarda->p.y + guarda->p.tam_y;
+
+        float dx = centro_x - ponto_x;
+        float dy = centro_y - ponto_y;
+        if (dx * dx + dy * dy <= raio_quadrado) {
+            guarda->desmaiado = TEMPO_DESMAIADO;
+            atingidos++;
+        }
+    }
+
+    return atingidos;
 }
